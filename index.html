@@ -4,432 +4,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f8f8f9">
 <meta name="description" content="WALLERINA — Discover beautiful wallpapers and premium digital art.">
 <title>WALLERINA — Art Beyond Ordinary</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+<style>
 *{box-sizing:border-box}
 :root{
- --bg:#f8f8f9;
- --card:#fff;
- --text:#171719;
- --muted:#85858e;
- --line:#ededf0;
- --red:#e32636;
- --red2:#c9192b;
- --soft:#fff0f1;
+ --bg:#f8f8f9;--card:#fff;--text:#171719;--muted:#85858e;
+ --line:#ededf0;--red:#e32636;--red2:#c9192b;--soft:#fff0f1;
  --shadow:0 8px 28px rgba(20,20,25,.055);
  --navshadow:0 8px 35px rgba(0,0,0,.13);
 }
 body.dark{
- --bg:#101012;
- --card:#1b1b1f;
- --text:#f7f7f8;
- --muted:#a1a1aa;
- --line:#303036;
- --red:#ff3548;
- --red2:#e32636;
- --soft:#35191e;
- --shadow:0 8px 28px rgba(0,0,0,.2);
- --navshadow:0 8px 35px rgba(0,0,0,.35);
+ --bg:#101012;--card:#1b1b1f;--text:#f7f7f8;--muted:#a1a1aa;
+ --line:#303036;--red:#ff3548;--red2:#e32636;--soft:#35191e;
+ --shadow:0 8px 28px rgba(0,0,0,.2);--navshadow:0 8px 35px rgba(0,0,0,.35);
 }
-body{
- margin:0;
- background:var(--bg);
- color:var(--text);
- font-family:'DM Sans',sans-serif;
- transition:background .25s,color .25s;
-}
-button,input{font:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;transition:background .25s,color .25s}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-button:focus-visible,input:focus-visible{
- outline:2px solid var(--red);
- outline-offset:3px;
-}
-.app{
- max-width:1180px;
- margin:auto;
- min-height:100vh;
- padding-bottom:110px;
-}
-
-/* HEADER */
-header{
- height:76px;
- padding:0 25px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- position:sticky;
- top:0;
- background:var(--bg);
- z-index:10;
- border-bottom:1px solid var(--line);
-}
-.logo{
- font-family:'Outfit',sans-serif;
- font-size:27px;
- font-weight:900;
- letter-spacing:-1.5px;
-}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+button:disabled{opacity:.55;cursor:not-allowed}
+.app{max-width:1180px;margin:auto;min-height:100vh;padding-bottom:110px}
+header{height:76px;padding:0 25px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg);z-index:10;border-bottom:1px solid var(--line)}
+.logo{font-family:'Outfit',sans-serif;font-size:27px;font-weight:900;letter-spacing:-1.5px}
 .logo span{color:var(--red)}
-.header-actions{display:flex;gap:10px}
-.circle{
- width:43px;
- height:43px;
- border:1px solid var(--line);
- border-radius:15px;
- background:var(--card);
- color:var(--text);
- font-size:19px;
- display:grid;
- place-items:center;
- box-shadow:var(--shadow);
- transition:.2s;
-}
+.header-actions{display:flex;gap:9px}
+.circle{width:43px;height:43px;border:1px solid var(--line);border-radius:15px;background:var(--card);color:var(--text);font-size:19px;display:grid;place-items:center;box-shadow:var(--shadow)}
 .circle:hover{color:var(--red);border-color:var(--red)}
-.circle:active{transform:scale(.94)}
-
-/* HERO */
-.intro{
- padding:48px 20px 27px;
- text-align:center;
-}
-.eyebrow{
- display:inline-flex;
- align-items:center;
- gap:8px;
- color:var(--red);
- font-size:10px;
- font-weight:800;
- letter-spacing:2.6px;
-}
-.eyebrow:before,.eyebrow:after{
- content:"";
- width:18px;
- height:1px;
- background:var(--red);
-}
-h1{
- font-family:'Outfit',sans-serif;
- font-size:clamp(35px,7vw,57px);
- line-height:1.08;
- letter-spacing:-2px;
- margin:16px 0 12px;
- font-weight:800;
-}
+.intro{padding:48px 20px 27px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--red);font-size:10px;font-weight:800;letter-spacing:2.6px}
+.eyebrow:before,.eyebrow:after{content:"";width:18px;height:1px;background:var(--red)}
+h1{font-family:'Outfit',sans-serif;font-size:clamp(35px,7vw,57px);line-height:1.08;letter-spacing:-2px;margin:16px 0 12px;font-weight:800}
 h1 span{color:var(--red)}
-.intro p{
- color:var(--muted);
- font-size:14px;
- margin:0;
- line-height:1.7;
-}
-
-/* SEARCH */
-.search-wrap{
- max-width:680px;
- margin:auto;
- padding:13px 20px 12px;
-}
-.search{
- height:55px;
- border:1px solid var(--line);
- border-radius:17px;
- background:var(--card);
- display:flex;
- align-items:center;
- padding:0 17px;
- gap:12px;
- box-shadow:var(--shadow);
- transition:.2s;
-}
-.search:focus-within{
- border-color:var(--red);
- box-shadow:0 0 0 3px rgba(227,38,54,.08);
-}
-.search span{
- color:var(--red);
- font-size:25px;
-}
-.search input{
- border:0;
- outline:0;
- background:transparent;
- color:var(--text);
- width:100%;
- font-size:13px;
-}
+.intro p{color:var(--muted);font-size:14px;margin:0;line-height:1.7}
+.search-wrap{max-width:680px;margin:auto;padding:13px 20px 12px}
+.search{height:55px;border:1px solid var(--line);border-radius:17px;background:var(--card);display:flex;align-items:center;padding:0 17px;gap:12px;box-shadow:var(--shadow)}
+.search:focus-within{border-color:var(--red);box-shadow:0 0 0 3px rgba(227,38,54,.08)}
+.search span{color:var(--red);font-size:25px}
+.search input{border:0;outline:0;background:transparent;color:var(--text);width:100%;font-size:13px}
 .search input::placeholder{color:var(--muted)}
-
-/* CATEGORIES */
-.pills{
- display:flex;
- justify-content:center;
- gap:9px;
- overflow-x:auto;
- padding:16px 20px 22px;
- scrollbar-width:none;
-}
+.pills{display:flex;justify-content:center;gap:9px;overflow-x:auto;padding:16px 20px 22px;scrollbar-width:none}
 .pills::-webkit-scrollbar{display:none}
-.pill{
- border:1px solid var(--line);
- background:var(--card);
- color:var(--muted);
- padding:10px 18px;
- border-radius:30px;
- white-space:nowrap;
- font-size:12px;
- font-weight:700;
- transition:.2s;
-}
+.pill{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:10px 18px;border-radius:30px;white-space:nowrap;font-size:12px;font-weight:700}
 .pill:hover{border-color:var(--red);color:var(--red)}
-.pill.active{
- background:var(--red);
- border-color:var(--red);
- color:#fff;
- box-shadow:0 5px 15px rgba(227,38,54,.2);
-}
-
-/* QUICK LINKS */
-.shortcuts{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- max-width:600px;
- margin:auto;
- padding:13px 15px 35px;
- gap:9px;
-}
-.shortcut{
- border:0;
- background:none;
- color:var(--text);
- display:flex;
- flex-direction:column;
- align-items:center;
- gap:9px;
- font-size:12px;
- font-weight:700;
-}
-.short-icon{
- width:57px;
- height:57px;
- border-radius:19px;
- background:var(--soft);
- border:1px solid rgba(227,38,54,.12);
- color:var(--red);
- display:grid;
- place-items:center;
- font-size:25px;
- transition:.2s;
-}
-.shortcut:hover .short-icon,
-.shortcut.selected .short-icon{
- background:var(--red);
- color:white;
- box-shadow:0 7px 18px rgba(227,38,54,.22);
- transform:translateY(-2px);
-}
-
-/* SECTION */
-.section-head{
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:8px 22px 18px;
-}
-.section-head h2{
- font-family:'Outfit',sans-serif;
- font-size:23px;
- letter-spacing:-.6px;
- margin:0;
-}
-.section-head button{
- border:0;
- background:none;
- color:var(--red);
- font-size:12px;
- font-weight:800;
-}
-
-/* WALLPAPER GRID */
-.gallery{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:15px;
- padding:0 18px;
-}
-.wall{
- position:relative;
- overflow:hidden;
- border-radius:21px;
- background:var(--line);
- aspect-ratio:.68;
- cursor:pointer;
- isolation:isolate;
-}
-.wall img{
- width:100%;
- height:100%;
- object-fit:cover;
- display:block;
- transition:transform .5s;
-}
+.pill.active{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 5px 15px rgba(227,38,54,.2)}
+.shortcuts{display:grid;grid-template-columns:repeat(4,1fr);max-width:600px;margin:auto;padding:13px 15px 35px;gap:9px}
+.shortcut{border:0;background:none;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:9px;font-size:12px;font-weight:700}
+.short-icon{width:57px;height:57px;border-radius:19px;background:var(--soft);border:1px solid rgba(227,38,54,.12);color:var(--red);display:grid;place-items:center;font-size:25px;transition:.2s}
+.shortcut:hover .short-icon,.shortcut.selected .short-icon{background:var(--red);color:white;box-shadow:0 7px 18px rgba(227,38,54,.22);transform:translateY(-2px)}
+.section-head{display:flex;align-items:center;justify-content:space-between;padding:8px 22px 18px}
+.section-head h2{font-family:'Outfit',sans-serif;font-size:23px;letter-spacing:-.6px;margin:0}
+.section-head button{border:0;background:none;color:var(--red);font-size:12px;font-weight:800}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;padding:0 18px}
+.wall{position:relative;overflow:hidden;border-radius:21px;background:var(--line);aspect-ratio:.68;cursor:pointer;isolation:isolate}
+.wall img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .wall:hover img{transform:scale(1.045)}
-.heart{
- position:absolute;
- top:11px;
- right:11px;
- width:37px;
- height:37px;
- border:1px solid #ffffff66;
- border-radius:13px;
- background:#fffffff0;
- color:#222;
- font-size:19px;
- display:grid;
- place-items:center;
-}
+.heart{position:absolute;top:11px;right:11px;width:37px;height:37px;border:1px solid #ffffff66;border-radius:13px;background:#fffffff0;color:#222;font-size:19px;display:grid;place-items:center}
 .heart.saved{color:var(--red)}
-.wall-label{
- position:absolute;
- bottom:0;
- left:0;
- right:0;
- padding:40px 13px 14px;
- color:white;
- background:linear-gradient(transparent,rgba(0,0,0,.72));
- font-size:13px;
- font-weight:750;
-}
-.empty{
- grid-column:1/-1;
- text-align:center;
- color:var(--muted);
- padding:60px 15px;
- line-height:1.8;
-}
-
-/* BOTTOM NAV */
-nav{
- position:fixed;
- z-index:15;
- bottom:13px;
- left:50%;
- transform:translateX(-50%);
- width:min(91%,420px);
- height:73px;
- border-radius:23px;
- background:var(--card);
- box-shadow:var(--navshadow);
- display:flex;
- justify-content:space-around;
- align-items:center;
- border:1px solid var(--line);
-}
-.nav-btn{
- border:0;
- background:transparent;
- color:var(--muted);
- display:flex;
- flex-direction:column;
- align-items:center;
- gap:4px;
- font-size:10px;
- font-weight:700;
- min-width:62px;
-}
-.nav-btn b{
- font-size:22px;
- font-weight:500;
- width:43px;
- height:37px;
- display:grid;
- place-items:center;
- border-radius:13px;
- transition:.2s;
-}
+.wall-label{position:absolute;bottom:0;left:0;right:0;padding:40px 13px 14px;color:white;background:linear-gradient(transparent,rgba(0,0,0,.72));font-size:13px;font-weight:750}
+.wall-label small{display:block;font-size:10px;font-weight:500;opacity:.8;margin-top:4px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 15px;line-height:1.8}
+nav{position:fixed;z-index:15;bottom:13px;left:50%;transform:translateX(-50%);width:min(91%,440px);height:73px;border-radius:23px;background:var(--card);box-shadow:var(--navshadow);display:flex;justify-content:space-around;align-items:center;border:1px solid var(--line)}
+.nav-btn{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:700;min-width:62px}
+.nav-btn b{font-size:22px;font-weight:500;width:43px;height:37px;display:grid;place-items:center;border-radius:13px}
 .nav-btn.active{color:var(--red)}
-.nav-btn.active b{
- background:var(--soft);
- color:var(--red);
-}
+.nav-btn.active b{background:var(--soft);color:var(--red)}
+footer{text-align:center;color:var(--muted);font-size:11px;line-height:1.9;padding:40px 10px}
+.footer-mark{color:var(--red);font-family:'Outfit',sans-serif;font-size:13px;font-weight:900;letter-spacing:2px}
 
-/* PREVIEW */
-.modal{
- position:fixed;
- inset:0;
- background:#000e;
- z-index:30;
- display:none;
- align-items:center;
- justify-content:center;
- padding:15px;
-}
+/* MODALS */
+.modal{position:fixed;inset:0;background:#000d;z-index:30;display:none;align-items:center;justify-content:center;padding:15px;overflow-y:auto}
 .modal.open{display:flex}
-.viewer{
- width:min(100%,440px);
- height:min(88dvh,780px);
- position:relative;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
-}
-.viewer img{
- max-width:100%;
- max-height:calc(100% - 90px);
- object-fit:contain;
- border-radius:17px;
-}
-.close{
- position:absolute;
- right:0;
- top:0;
- width:43px;
- height:43px;
- border:0;
- border-radius:14px;
- background:white;
- color:#111;
- font-size:24px;
-}
-.viewer-actions{display:flex;gap:12px;margin-top:17px}
-.action{
- border:0;
- border-radius:30px;
- padding:13px 23px;
- background:var(--red);
- color:white;
- font-weight:800;
-}
+.viewer{width:min(100%,440px);min-height:300px;max-height:94dvh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 0 10px}
+.viewer img{max-width:100%;max-height:calc(88dvh - 125px);object-fit:contain;border-radius:17px}
+.close{position:absolute;right:0;top:0;width:43px;height:43px;border:0;border-radius:14px;background:white;color:#111;font-size:24px;z-index:2}
+.viewer-actions{display:flex;gap:12px;margin-top:17px;flex-wrap:wrap;justify-content:center}
+.action{border:0;border-radius:30px;padding:13px 23px;background:var(--red);color:white;font-weight:800}
 .action:hover{background:var(--red2)}
 .action.secondary{background:#333;color:white}
-footer{
- text-align:center;
- color:var(--muted);
- font-size:11px;
- line-height:1.9;
- padding:40px 10px;
-}
-.footer-mark{
- color:var(--red);
- font-family:'Outfit',sans-serif;
- font-size:13px;
- font-weight:900;
- letter-spacing:2px;
-}
+.form-modal{background:var(--card);color:var(--text);width:min(100%,480px);max-height:92dvh;overflow:auto;border-radius:23px;padding:25px;position:relative;box-shadow:0 20px 80px #0005}
+.form-modal h2{font-family:'Outfit',sans-serif;margin:0 0 7px;font-size:25px}
+.form-modal>p{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 20px}
+.form-close{position:absolute;right:17px;top:15px;border:0;background:var(--soft);color:var(--red);width:36px;height:36px;border-radius:12px;font-size:21px}
+.field{display:flex;flex-direction:column;gap:7px;margin:13px 0}
+.field label{font-size:12px;font-weight:800}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:12px;padding:13px;font-size:13px}
+.field textarea{min-height:80px;resize:vertical}
+.field input[type=file]{padding:10px}
+.checkline{display:flex;align-items:center;gap:9px;font-size:13px;margin:12px 0}
+.checkline input{accent-color:var(--red);width:17px;height:17px}
+.full{width:100%;margin-top:12px}
+.message{font-size:12px;line-height:1.6;margin-top:12px;color:var(--muted);overflow-wrap:anywhere}
+.message.error{color:#e32636}
+.message.success{color:#16834a}
+.admin-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 20px 15px}
+.admin-top h2{font-family:'Outfit',sans-serif;margin:0;font-size:25px}
+.admin-top p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.small-btn{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);padding:10px 13px;font-size:12px;font-weight:800}
+.small-btn.primary{background:var(--red);border-color:var(--red);color:white}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 18px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px}
+.stat strong{display:block;font-family:'Outfit',sans-serif;font-size:23px}
+.stat span{color:var(--muted);font-size:10px;font-weight:700}
+.admin-list{padding:0 18px;display:grid;gap:10px}
+.admin-item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);padding:10px;border-radius:15px;min-width:0}
+.admin-item img{width:58px;height:72px;object-fit:cover;border-radius:9px;background:var(--line)}
+.admin-info{flex:1;min-width:0}
+.admin-info strong{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-info small{color:var(--muted);font-size:10px}
+.admin-item-actions{display:flex;gap:5px}
+.admin-item-actions button{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:9px;padding:8px;font-size:11px}
+.admin-item-actions .delete{color:#e32636}
+.loading{grid-column:1/-1;text-align:center;padding:50px 15px;color:var(--muted);font-size:13px}
+.hidden{display:none!important}
 
-/* DESKTOP */
 @media(min-width:700px){
  .intro{padding-top:65px}
  .gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:0 25px}
  .section-head{padding-left:25px;padding-right:25px}
  .wall{border-radius:23px}
- nav{width:420px}
+ nav{width:440px}
 }
 @media(min-width:1000px){
  .gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -443,342 +144,506 @@ footer{
  .wall{border-radius:17px}
  .short-icon{width:51px;height:51px}
  .section-head h2{font-size:20px}
+ .admin-top{align-items:flex-start;flex-direction:column}
+ .admin-item{gap:8px}
+ .admin-item-actions button{padding:7px}
 }
 </style>
 </head>
 
 <body>
-
 <div class="app">
 <header>
  <div class="logo">WALLERINA<span>✦</span></div>
  <div class="header-actions">
   <button class="circle" id="themeBtn" aria-label="Toggle theme">☾</button>
   <button class="circle" id="topHeart" aria-label="Favorites">♡</button>
-  <button class="circle" id="menuBtn" aria-label="About">⋮</button>
+  <button class="circle" id="adminBtn" aria-label="Admin login">⌘</button>
  </div>
 </header>
 
-<section class="intro">
- <div class="eyebrow">YOUR DAILY DOSE OF INSPIRATION</div>
- <h1>Make your screen<br>feel <span>extraordinary.</span></h1>
- <p>Discover beautiful art. Find your next wallpaper.</p>
-</section>
+<div id="publicPage">
+ <section class="intro">
+  <div class="eyebrow">YOUR DAILY DOSE OF INSPIRATION</div>
+  <h1>Make your screen<br>feel <span>extraordinary.</span></h1>
+  <p>Discover beautiful art. Find your next wallpaper.</p>
+ </section>
 
-<div class="search-wrap">
- <div class="search">
-  <span>⌕</span>
-  <input id="search" placeholder="Search wallpapers, styles..." autocomplete="off">
+ <div class="search-wrap">
+  <div class="search"><span>⌕</span><input id="search" placeholder="Search wallpapers, styles..." autocomplete="off"></div>
  </div>
+
+ <div class="pills" id="categories">
+  <button class="pill active" data-cat="All">All</button>
+  <button class="pill" data-cat="Anime">Anime</button>
+  <button class="pill" data-cat="Aesthetic">Aesthetic</button>
+  <button class="pill" data-cat="Dark">Dark</button>
+  <button class="pill" data-cat="Nature">Nature</button>
+  <button class="pill" data-cat="Cars">Cars</button>
+  <button class="pill" data-cat="Space">Space</button>
+  <button class="pill" data-cat="Gaming">Gaming</button>
+  <button class="pill" data-cat="Minimal">Minimal</button>
+  <button class="pill" data-cat="Architecture">Architecture</button>
+ </div>
+
+ <div class="shortcuts">
+  <button class="shortcut" data-sort="Latest"><span class="short-icon">✧</span>Latest</button>
+  <button class="shortcut" data-sort="Popular"><span class="short-icon">♜</span>Popular</button>
+  <button class="shortcut" data-sort="Trending"><span class="short-icon">↗</span>Featured</button>
+  <button class="shortcut" data-sort="Desktop"><span class="short-icon">▣</span>Desktop</button>
+ </div>
+
+ <div class="section-head">
+  <h2 id="sectionTitle">Discover wallpapers</h2>
+  <button id="clearBtn">View all →</button>
+ </div>
+ <main class="gallery" id="gallery"><div class="loading">Loading wallpapers...</div></main>
+ <footer><div class="footer-mark">WALLERINA ✦</div>ART BEYOND ORDINARY<br>Made for your screen.</footer>
 </div>
 
-<div class="pills" id="categories">
- <button class="pill active" data-cat="All">All</button>
- <button class="pill" data-cat="Anime">Anime</button>
- <button class="pill" data-cat="Aesthetic">Aesthetic</button>
- <button class="pill" data-cat="Dark">Dark</button>
- <button class="pill" data-cat="Nature">Nature</button>
- <button class="pill" data-cat="Cars">Cars</button>
- <button class="pill" data-cat="Space">Space</button>
- <button class="pill" data-cat="Gaming">Gaming</button>
+<section id="adminPage" class="hidden">
+ <div class="admin-top">
+  <div><h2>Admin Dashboard</h2><p>Manage your WALLERINA collection.</p></div>
+  <div class="admin-actions">
+   <button class="small-btn primary" id="addWallpaperBtn">＋ Upload wallpaper</button>
+   <button class="small-btn" id="logoutBtn">Log out</button>
+  </div>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong id="statTotal">0</strong><span>WALLPAPERS</span></div>
+  <div class="stat"><strong id="statFeatured">0</strong><span>FEATURED</span></div>
+  <div class="stat"><strong id="statDownloads">0</strong><span>DOWNLOADS</span></div>
+ </div>
+ <div class="section-head"><h2>Your wallpapers</h2><button id="refreshAdmin">Refresh ↻</button></div>
+ <div class="admin-list" id="adminList"><div class="loading">Loading your collection...</div></div>
+</section>
 </div>
 
-<div class="shortcuts">
- <button class="shortcut" data-sort="Latest">
-  <span class="short-icon">✧</span>Latest
- </button>
- <button class="shortcut" data-sort="Popular">
-  <span class="short-icon">♜</span>Popular
- </button>
- <button class="shortcut" data-sort="Trending">
-  <span class="short-icon">↗</span>Trending
- </button>
- <button class="shortcut" data-sort="Desktop">
-  <span class="short-icon">▣</span>Desktop
- </button>
-</div>
-
-<div class="section-head">
- <h2 id="sectionTitle">Discover wallpapers</h2>
- <button id="clearBtn">View all →</button>
-</div>
-
-<main class="gallery" id="gallery"></main>
-
-<footer>
- <div class="footer-mark">WALLERINA ✦</div>
- ART BEYOND ORDINARY<br>
- Made for your screen.
-</footer>
-</div>
-
-<nav>
+<nav id="bottomNav">
  <button class="nav-btn active" data-page="Home"><b>⌂</b>Home</button>
  <button class="nav-btn" data-page="Explore"><b>⌕</b>Explore</button>
  <button class="nav-btn" data-page="Saved"><b>♡</b>Saved</button>
- <button class="nav-btn" data-page="Profile"><b>♙</b>Profile</button>
+ <button class="nav-btn" data-page="Admin"><b>⌘</b>Admin</button>
 </nav>
 
-<div class="modal" id="modal">
+<!-- WALLPAPER PREVIEW -->
+<div class="modal" id="previewModal">
  <div class="viewer">
-  <button class="close" id="closeModal">×</button>
+  <button class="close" id="closePreview">×</button>
   <img id="viewerImg" alt="Wallpaper preview">
   <div class="viewer-actions">
    <button class="action secondary" id="saveBtn">♡ Save</button>
    <button class="action" id="downloadBtn">↓ Download</button>
+   <button class="action secondary" id="shareBtn">↗ Share</button>
   </div>
  </div>
 </div>
 
+<!-- LOGIN -->
+<div class="modal" id="loginModal">
+ <div class="form-modal">
+  <button class="form-close" data-close="loginModal">×</button>
+  <h2>Admin login</h2>
+  <p>Sign in with the admin account you created in Supabase. Visitors do not need an account.</p>
+  <form id="loginForm">
+   <div class="field"><label>Email address</label><input id="loginEmail" type="email" autocomplete="username" required></div>
+   <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
+   <button class="action full" type="submit" id="loginSubmit">Sign in securely</button>
+  </form>
+  <div class="message" id="loginMessage"></div>
+ </div>
+</div>
+
+<!-- UPLOAD / EDIT -->
+<div class="modal" id="uploadModal">
+ <div class="form-modal">
+  <button class="form-close" data-close="uploadModal">×</button>
+  <h2 id="uploadHeading">Upload wallpaper</h2>
+  <p>Add a new wallpaper to your public collection.</p>
+  <form id="uploadForm">
+   <div class="field"><label>Wallpaper image</label><input id="wallFile" type="file" accept="image/jpeg,image/png,image/webp" required></div>
+   <div class="field"><label>Title</label><input id="wallTitle" maxlength="100" placeholder="e.g. Midnight Vision" required></div>
+   <div class="field"><label>Description</label><textarea id="wallDescription" maxlength="500" placeholder="Write a short description..."></textarea></div>
+   <div class="field"><label>Category</label>
+    <select id="wallCategory" required>
+     <option>Anime</option><option>Aesthetic</option><option>Dark</option><option>Nature</option><option>Cars</option><option>Space</option><option>Gaming</option><option>Minimal</option><option>Architecture</option><option>Other</option>
+    </select>
+   </div>
+   <div class="field"><label>Tags (separate with commas)</label><input id="wallTags" placeholder="cinematic, dark, 4k"></div>
+   <div class="field"><label>Resolution (optional)</label><input id="wallResolution" placeholder="e.g. 1440 × 3200"></div>
+   <label class="checkline"><input id="wallFeatured" type="checkbox"> Mark as featured</label>
+   <button class="action full" type="submit" id="uploadSubmit">Upload wallpaper</button>
+  </form>
+  <div class="message" id="uploadMessage"></div>
+ </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const photos=[
- ["Midnight Vision","Dark","photo-1519608487953-e999c86e7455"],
- ["Dreamscape","Aesthetic","photo-1470252649378-9c29740c9fa8"],
- ["Neon City","Gaming","photo-1519608487953-e999c86e7455"],
- ["Silent Mountains","Nature","photo-1464822759023-fed622ff2c3b"],
- ["Cosmic Dreams","Space","photo-1462331940025-496dfbfc7564"],
- ["Golden Hour","Aesthetic","photo-1470770841072-f978cf4d019e"],
- ["Dark Horizon","Dark","photo-1500530855697-b586d89ba3ee"],
- ["Blue Ocean","Nature","photo-1507525428034-b723cf961d3e"],
- ["Anime Mood","Anime","photo-1497250681960-ef046c08a56e"],
- ["Velocity","Cars","photo-1503376780353-7e6692767b70"],
- ["Forest Escape","Nature","photo-1448375240586-882707db888b"],
- ["Starfall","Space","photo-1419242902214-272b3f66ee7a"],
- ["Minimal Form","Aesthetic","photo-1494438639946-1ebd1d20bf85"],
- ["Night Lights","Dark","photo-1519608487953-e999c86e7455"]
+/* WALLERINA SUPABASE CONFIG */
+const SUPABASE_URL = "https://rvqlhfcocatnfffoazox.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_8zQSPFLSVd_AMeZF4AKgbA_7YP9ShFf";
+
+/* Never put a Supabase secret/service-role key in this file. */
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const demoPhotos = [
+ {id:"demo-1",title:"Midnight Vision",category:"Dark",image_url:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85",downloads:0},
+ {id:"demo-2",title:"Dreamscape",category:"Aesthetic",image_url:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85",downloads:0},
+ {id:"demo-3",title:"Silent Mountains",category:"Nature",image_url:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85",downloads:0},
+ {id:"demo-4",title:"Cosmic Dreams",category:"Space",image_url:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=85",downloads:0},
+ {id:"demo-5",title:"Golden Hour",category:"Aesthetic",image_url:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85",downloads:0},
+ {id:"demo-6",title:"Blue Ocean",category:"Nature",image_url:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85",downloads:0},
+ {id:"demo-7",title:"Velocity",category:"Cars",image_url:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85",downloads:0},
+ {id:"demo-8",title:"Forest Escape",category:"Nature",image_url:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85",downloads:0}
 ];
 
-const imageUrl=id=>
- `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=85`;
-
+let wallpapers=[];
 let favorites=[];
-try{
- favorites=JSON.parse(localStorage.getItem("wallerina-favs")||"[]");
- if(!Array.isArray(favorites))favorites=[];
-}catch{favorites=[]}
-
-let category="All",page="Home",query="",sort="Latest",current=null;
+let category="All",page="Home",query="",sort="Latest",current=null,editingId=null;
+let isAdmin=false;
 const gallery=document.getElementById("gallery");
+const $=id=>document.getElementById(id);
+
+try{favorites=JSON.parse(localStorage.getItem("wallerina-favs")||"[]");if(!Array.isArray(favorites))favorites=[]}catch{favorites=[]}
+favorites=favorites.map(String);
 
 /* THEME */
 function applyTheme(dark){
  document.body.classList.toggle("dark",dark);
- document.getElementById("themeBtn").textContent=dark?"☀":"☾";
+ $("themeBtn").textContent=dark?"☀":"☾";
  document.querySelector('meta[name="theme-color"]').content=dark?"#101012":"#f8f8f9";
  localStorage.setItem("wallerina-dark",dark?"1":"0");
 }
 applyTheme(localStorage.getItem("wallerina-dark")==="1");
+$("themeBtn").onclick=()=>applyTheme(!document.body.classList.contains("dark"));
 
-document.getElementById("themeBtn").onclick=()=>{
- applyTheme(!document.body.classList.contains("dark"));
-};
+/* HELPERS */
+function showMessage(id,text,type=""){
+ const el=$(id);el.textContent=text;el.className="message "+type;
+}
+function openModal(id){$(id).classList.add("open")}
+function closeModal(id){$(id).classList.remove("open")}
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal.open").forEach(m=>m.classList.remove("open"))});
+function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function favKey(id){return String(id)}
+function wallpaperImage(w){return w.image_url||""}
 
-/* RENDER */
+/* LOAD WALLPAPERS */
+async function loadWallpapers(){
+ gallery.innerHTML='<div class="loading">Loading wallpapers...</div>';
+ const {data,error}=await db.from("wallpapers").select("*").order("created_at",{ascending:false});
+ if(error){
+  console.error(error);
+  gallery.innerHTML='<div class="empty">Could not load wallpapers from Supabase.<br>'+safeText(error.message)+'</div>';
+  wallpapers=[];
+  return;
+ }
+ wallpapers=(data&&data.length)?data:demoPhotos;
+ render();
+}
+
+/* RENDER GALLERY */
 function render(){
- let list=photos.map((p,i)=>({...p,id:i}));
+ let list=[...wallpapers];
+ if(category!=="All")list=list.filter(w=>(w.category||"Other")===category);
+ if(page==="Saved")list=list.filter(w=>favorites.includes(favKey(w.id)));
+ if(query){
+  const q=query.toLowerCase();
+  list=list.filter(w=>([w.title,w.category,w.description,...(w.tags||[])].join(" ")).toLowerCase().includes(q));
+ }
+ if(sort==="Popular")list.sort((a,b)=>(b.downloads||0)-(a.downloads||0));
+ if(sort==="Trending")list=list.filter(w=>w.featured===true);
+ if(sort==="Desktop")list=list.filter(w=>(w.resolution||"").toLowerCase().includes("desktop")||(w.resolution||"").includes("1920")||(w.resolution||"").includes("2560"));
 
- list=list.filter(p=>
-  (category==="All"||p[1]===category)&&
-  (page!=="Saved"||favorites.includes(p.id))&&
-  (p[0]+" "+p[1]).toLowerCase().includes(query.toLowerCase())
- );
+ $("sectionTitle").textContent=page==="Saved"?"Your favourites":query?"Search results":sort==="Trending"?"Featured wallpapers":sort==="Desktop"?"Desktop wallpapers":category==="All"?"Discover wallpapers":category+" wallpapers";
 
- if(sort==="Popular")list.reverse();
-
- gallery.innerHTML=list.length?list.map(p=>`
-  <article class="wall" data-id="${p.id}">
-   <img loading="lazy" src="${imageUrl(p[2])}" alt="${p[0]}">
-   <button class="heart ${favorites.includes(p.id)?"saved":""}" data-heart="${p.id}" aria-label="Save wallpaper">
-    ${favorites.includes(p.id)?"♥":"♡"}
-   </button>
-   <div class="wall-label">${p[0]}</div>
-  </article>
- `).join(""):`
-  <div class="empty">
-   No wallpapers found.<br>
-   Try another category or search.
-  </div>
- `;
-
- document.getElementById("sectionTitle").textContent=
-  page==="Saved"?"Your favourites":
-  query?"Search results":
-  category==="All"?"Discover wallpapers":
-  category+" wallpapers";
+ gallery.innerHTML=list.length?list.map(w=>`
+  <article class="wall" data-id="${safeText(w.id)}">
+   <img loading="lazy" src="${safeText(wallpaperImage(w))}" alt="${safeText(w.title)}">
+   <button class="heart ${favorites.includes(favKey(w.id))?"saved":""}" data-heart="${safeText(w.id)}" aria-label="Save wallpaper">${favorites.includes(favKey(w.id))?"♥":"♡"}</button>
+   <div class="wall-label">${safeText(w.title)}<small>${safeText(w.category||"Wallpaper")}</small></div>
+  </article>`).join(""):'<div class="empty">No wallpapers found.<br>Try another category or search.</div>';
 }
 
 /* CATEGORIES */
 function setCategory(cat){
- category=cat;
- page="Home";
- document.querySelectorAll(".pill").forEach(b=>
-  b.classList.toggle("active",b.dataset.cat===cat)
- );
- document.querySelectorAll(".nav-btn").forEach(b=>
-  b.classList.toggle("active",b.dataset.page==="Home")
- );
+ category=cat;page="Home";
+ document.querySelectorAll(".pill").forEach(b=>b.classList.toggle("active",b.dataset.cat===cat));
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page==="Home"));
  render();
 }
-document.getElementById("categories").addEventListener("click",e=>{
- const b=e.target.closest("[data-cat]");
- if(b)setCategory(b.dataset.cat);
-});
+$("categories").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b)setCategory(b.dataset.cat)});
 
-/* FAVORITES */
-function toggleFav(i){
- favorites=favorites.includes(i)?
-  favorites.filter(x=>x!==i):
-  [...favorites,i];
-
+/* FAVOURITES */
+function toggleFav(id){
+ id=favKey(id);
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
  localStorage.setItem("wallerina-favs",JSON.stringify(favorites));
  render();
- if(current===i)updateSave();
+ if(current&&favKey(current.id)===id)updateSave();
 }
-
-/* GALLERY */
 gallery.addEventListener("click",e=>{
  const heart=e.target.closest("[data-heart]");
- if(heart){
-  toggleFav(Number(heart.dataset.heart));
-  return;
- }
+ if(heart){toggleFav(heart.dataset.heart);return}
  const wall=e.target.closest("[data-id]");
- if(wall)openViewer(Number(wall.dataset.id));
+ if(wall){const w=wallpapers.find(x=>favKey(x.id)===wall.dataset.id);if(w)openViewer(w)}
 });
 
 /* PREVIEW */
-function openViewer(i){
- current=i;
- document.getElementById("viewerImg").src=imageUrl(photos[i][2]);
+function openViewer(w){
+ current=w;
+ $("viewerImg").src=wallpaperImage(w);
+ $("viewerImg").alt=w.title||"Wallpaper";
  updateSave();
- document.getElementById("modal").classList.add("open");
+ openModal("previewModal");
 }
 function updateSave(){
- const yes=favorites.includes(current);
- document.getElementById("saveBtn").textContent=yes?"♥ Saved":"♡ Save";
+ $("saveBtn").textContent=favorites.includes(favKey(current.id))?"♥ Saved":"♡ Save";
 }
-document.getElementById("saveBtn").onclick=()=>{
- if(current!==null)toggleFav(current);
-};
-function closeModal(){
- document.getElementById("modal").classList.remove("open");
-}
-document.getElementById("closeModal").onclick=closeModal;
-document.getElementById("modal").addEventListener("click",e=>{
- if(e.target.id==="modal")closeModal();
-});
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closeModal();
-});
+$("saveBtn").onclick=()=>{if(current)toggleFav(current.id)};
+$("closePreview").onclick=()=>closeModal("previewModal");
 
 /* DOWNLOAD */
-document.getElementById("downloadBtn").onclick=async()=>{
- if(current===null)return;
- const url=imageUrl(photos[current][2]);
+$("downloadBtn").onclick=async()=>{
+ if(!current)return;
+ const btn=$("downloadBtn");
+ btn.disabled=true;btn.textContent="Preparing...";
  try{
-  const r=await fetch(url);
-  if(!r.ok)throw new Error("Download unavailable");
-  const blob=await r.blob();
+  const response=await fetch(wallpaperImage(current));
+  if(!response.ok)throw new Error("Download unavailable");
+  const blob=await response.blob();
   const objectUrl=URL.createObjectURL(blob);
   const a=document.createElement("a");
-  a.href=objectUrl;
-  a.download="wallerina-wallpaper.jpg";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(()=>URL.revokeObjectURL(objectUrl),1500);
- }catch{
-  window.open(url,"_blank");
- }
+  a.href=objectUrl;a.download=(current.title||"wallerina-wallpaper").replace(/[^a-z0-9-_]/gi,"-")+".jpg";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(objectUrl),2000);
+ }catch(e){window.open(wallpaperImage(current),"_blank","noopener")}
+ btn.disabled=false;btn.textContent="↓ Download";
+};
+$("shareBtn").onclick=async()=>{
+ if(!current)return;
+ try{
+  if(navigator.share)await navigator.share({title:current.title,text:"Wallpaper from WALLERINA",url:wallpaperImage(current)});
+  else if(navigator.clipboard){await navigator.clipboard.writeText(wallpaperImage(current));alert("Wallpaper link copied!")}
+  else window.open(wallpaperImage(current),"_blank");
+ }catch(e){}
 };
 
 /* SEARCH */
-document.getElementById("search").addEventListener("input",e=>{
- query=e.target.value;
+$("search").addEventListener("input",e=>{query=e.target.value;render()});
+
+/* SHORTCUTS */
+document.querySelectorAll(".shortcut").forEach(b=>b.onclick=()=>{
+ sort=b.dataset.sort;
+ document.querySelectorAll(".shortcut").forEach(x=>x.classList.toggle("selected",x===b));
+ category="All";page="Home";
+ document.querySelectorAll(".pill").forEach(x=>x.classList.toggle("active",x.dataset.cat==="All"));
  render();
 });
 
 /* NAVIGATION */
 document.querySelectorAll(".nav-btn").forEach(b=>b.onclick=()=>{
- page=b.dataset.page;
- category="All";
- query="";
- document.getElementById("search").value="";
- document.querySelectorAll(".pill").forEach(x=>
-  x.classList.toggle("active",x.dataset.cat==="All")
- );
- document.querySelectorAll(".nav-btn").forEach(x=>
-  x.classList.toggle("active",x===b)
- );
-
- if(page==="Explore"){
-  document.getElementById("search").focus();
- }
- if(page==="Profile"){
-  alert("WALLERINA\nArt beyond ordinary.\nYour premium wallpaper destination.");
-  page="Home";
-  document.querySelectorAll(".nav-btn").forEach(x=>
-   x.classList.toggle("active",x.dataset.page==="Home")
-  );
- }
+ const target=b.dataset.page;
+ if(target==="Admin"){openAdminEntry();return}
+ page=target;category="All";query="";sort="Latest";
+ $("search").value="";
+ document.querySelectorAll(".pill").forEach(x=>x.classList.toggle("active",x.dataset.cat==="All"));
+ document.querySelectorAll(".shortcut").forEach(x=>x.classList.remove("selected"));
+ document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x===b));
+ if(target==="Explore")$("search").focus();
  render();
 });
-
-/* SHORTCUTS */
-document.querySelectorAll(".shortcut").forEach(b=>b.onclick=()=>{
- sort=b.dataset.sort;
- document.querySelectorAll(".shortcut").forEach(x=>
-  x.classList.toggle("selected",x===b)
- );
- if(sort==="Desktop"){
-  category="All";
-  page="Home";
-  query="";
-  document.getElementById("search").value="";
- }
- document.querySelectorAll(".pill").forEach(x=>
-  x.classList.toggle("active",x.dataset.cat==="All")
- );
+$("topHeart").onclick=()=>{
+ page="Saved";category="All";query="";$("search").value="";
+ document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.page==="Saved"));
  render();
+};
+$("clearBtn").onclick=()=>{
+ category="All";page="Home";query="";sort="Latest";$("search").value="";
+ document.querySelectorAll(".pill").forEach(x=>x.classList.toggle("active",x.dataset.cat==="All"));
+ document.querySelectorAll(".shortcut").forEach(x=>x.classList.remove("selected"));
+ document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.page==="Home"));
+ render();
+};
+
+/* ADMIN AUTHENTICATION */
+async function checkAdmin(){
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){isAdmin=false;return false}
+ const {data,error}=await db.from("wallerina_admins").select("user_id").eq("user_id",user.id).maybeSingle();
+ if(error){console.error(error);isAdmin=false;return false}
+ isAdmin=!!data;
+ return isAdmin;
+}
+function showAdminPage(){
+ $("publicPage").classList.add("hidden");
+ $("adminPage").classList.remove("hidden");
+ $("bottomNav").classList.add("hidden");
+ $("topHeart").classList.add("hidden");
+ loadAdminData();
+}
+function showPublicPage(){
+ $("adminPage").classList.add("hidden");
+ $("publicPage").classList.remove("hidden");
+ $("bottomNav").classList.remove("hidden");
+ $("topHeart").classList.remove("hidden");
+}
+async function openAdminEntry(){
+ const {data:{session}}=await db.auth.getSession();
+ if(session){
+  const allowed=await checkAdmin();
+  if(allowed){showAdminPage();return}
+  await db.auth.signOut();
+  alert("This account does not have WALLERINA admin permission.");
+ }
+ showMessage("loginMessage","");
+ openModal("loginModal");
+}
+$("adminBtn").onclick=openAdminEntry;
+$("loginForm").onsubmit=async e=>{
+ e.preventDefault();
+ const btn=$("loginSubmit");btn.disabled=true;btn.textContent="Signing in...";
+ showMessage("loginMessage","Checking your account...");
+ const {error}=await db.auth.signInWithPassword({
+  email:$("loginEmail").value.trim(),
+  password:$("loginPassword").value
+ });
+ if(error){
+  showMessage("loginMessage",error.message,"error");
+ }else{
+  const allowed=await checkAdmin();
+  if(allowed){
+   closeModal("loginModal");showAdminPage();
+  }else{
+   await db.auth.signOut();
+   showMessage("loginMessage","Login worked, but this account is not listed as a WALLERINA admin. Check your admin table.","error");
+  }
+ }
+ btn.disabled=false;btn.textContent="Sign in securely";
+};
+$("logoutBtn").onclick=async()=>{
+ await db.auth.signOut();isAdmin=false;showPublicPage();await loadWallpapers();
+};
+
+/* ADMIN DATA */
+async function loadAdminData(){
+ if(!await checkAdmin()){showPublicPage();alert("Admin permission check failed. Please sign in again.");return}
+ const {data,error}=await db.from("wallpapers").select("*").order("created_at",{ascending:false});
+ if(error){$("adminList").innerHTML='<div class="empty">'+safeText(error.message)+'</div>';return}
+ const rows=data||[];
+ $("statTotal").textContent=rows.length;
+ $("statFeatured").textContent=rows.filter(w=>w.featured).length;
+ $("statDownloads").textContent=rows.reduce((sum,w)=>sum+Number(w.downloads||0),0);
+ $("adminList").innerHTML=rows.length?rows.map(w=>`
+  <div class="admin-item">
+   <img src="${safeText(w.image_url)}" alt="">
+   <div class="admin-info"><strong>${safeText(w.title)}</strong><small>${safeText(w.category)} · ${Number(w.downloads||0)} downloads</small></div>
+   <div class="admin-item-actions">
+    <button data-edit="${safeText(w.id)}">Edit</button>
+    <button class="delete" data-delete="${safeText(w.id)}">Delete</button>
+   </div>
+  </div>`).join(""):'<div class="empty">No wallpapers uploaded yet.<br>Tap “Upload wallpaper” to add your first one.</div>';
+}
+$("refreshAdmin").onclick=loadAdminData;
+$("adminList").addEventListener("click",async e=>{
+ const edit=e.target.closest("[data-edit]");
+ const del=e.target.closest("[data-delete]");
+ if(edit){const w=wallpapers.find(x=>String(x.id)===edit.dataset.edit);await openEdit(w);return}
+ if(del)await deleteWallpaper(del.dataset.delete);
 });
 
-/* SAVED PAGE */
-document.getElementById("topHeart").onclick=()=>{
- page="Saved";
- category="All";
- query="";
- document.getElementById("search").value="";
- document.querySelectorAll(".nav-btn").forEach(x=>
-  x.classList.toggle("active",x.dataset.page==="Saved")
- );
- render();
+/* UPLOAD AND EDIT */
+$("addWallpaperBtn").onclick=()=>{
+ editingId=null;$("uploadForm").reset();$("wallFile").required=true;
+ $("uploadHeading").textContent="Upload wallpaper";
+ $("uploadSubmit").textContent="Upload wallpaper";
+ showMessage("uploadMessage","");
+ openModal("uploadModal");
 };
-
-/* ABOUT */
-document.getElementById("menuBtn").onclick=()=>{
- alert("WALLERINA\nA world beyond your screen.\nVersion 2.0");
+async function openEdit(w){
+ if(!w)return;
+ editingId=w.id;
+ $("uploadForm").reset();$("wallFile").required=false;
+ $("wallTitle").value=w.title||"";
+ $("wallDescription").value=w.description||"";
+ $("wallCategory").value=w.category||"Other";
+ $("wallTags").value=(w.tags||[]).join(", ");
+ $("wallResolution").value=w.resolution||"";
+ $("wallFeatured").checked=!!w.featured;
+ $("uploadHeading").textContent="Edit wallpaper";
+ $("uploadSubmit").textContent="Save changes";
+ showMessage("uploadMessage","Leave the image field empty to keep the current image.");
+ openModal("uploadModal");
+}
+$("uploadForm").onsubmit=async e=>{
+ e.preventDefault();
+ const btn=$("uploadSubmit");
+ btn.disabled=true;btn.textContent=editingId?"Saving...":"Uploading...";
+ showMessage("uploadMessage","Please wait. Do not close this page.");
+ try{
+  if(!await checkAdmin())throw new Error("Your admin session has expired. Please log in again.");
+  const file=$("wallFile").files[0];
+  if(file){
+   if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Please choose a JPG, PNG or WebP image.");
+   if(file.size>15*1024*1024)throw new Error("Image must be smaller than 15 MB.");
+  }else if(!editingId){throw new Error("Please select a wallpaper image.")}
+  let image_url=null;
+  if(file){
+   const ext=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+   const path=Date.now()+"-"+crypto.randomUUID()+"."+ext;
+   const {error:uploadError}=await db.storage.from("wallpapers").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});
+   if(uploadError)throw uploadError;
+   const {data:publicData}=db.storage.from("wallpapers").getPublicUrl(path);
+   image_url=publicData.publicUrl;
+  }
+  const record={
+   title:$("wallTitle").value.trim(),
+   description:$("wallDescription").value.trim(),
+   category:$("wallCategory").value,
+   tags:$("wallTags").value.split(",").map(x=>x.trim()).filter(Boolean),
+   resolution:$("wallResolution").value.trim(),
+   featured:$("wallFeatured").checked
+  };
+  let result;
+  if(editingId){
+   if(image_url)record.image_url=image_url;
+   result=await db.from("wallpapers").update(record).eq("id",editingId);
+  }else{
+   record.image_url=image_url;
+   result=await db.from("wallpapers").insert(record);
+  }
+  if(result.error)throw result.error;
+  closeModal("uploadModal");
+  $("uploadForm").reset();editingId=null;
+  await loadAdminData();await loadWallpapers();
+  showAdminPage();
+  alert("Wallpaper saved successfully!");
+ }catch(err){
+  console.error(err);
+  showMessage("uploadMessage",err.message||"Something went wrong.","error");
+ }
+ btn.disabled=false;btn.textContent=editingId?"Save changes":"Upload wallpaper";
 };
+async function deleteWallpaper(id){
+ if(!confirm("Delete this wallpaper record? This cannot be undone."))return;
+ const {error}=await db.from("wallpapers").delete().eq("id",id);
+ if(error){alert("Could not delete: "+error.message);return}
+ await loadAdminData();await loadWallpapers();
+}
 
-/* VIEW ALL */
-document.getElementById("clearBtn").onclick=()=>{
- category="All";
- page="Home";
- query="";
- sort="Latest";
- document.getElementById("search").value="";
- document.querySelectorAll(".pill").forEach(x=>
-  x.classList.toggle("active",x.dataset.cat==="All")
- );
- document.querySelectorAll(".shortcut").forEach(x=>
-  x.classList.remove("selected")
- );
- document.querySelectorAll(".nav-btn").forEach(x=>
-  x.classList.toggle("active",x.dataset.page==="Home")
- );
- render();
-};
-
-render();
+/* INITIAL LOAD */
+async function start(){
+ await loadWallpapers();
+ const {data:{session}}=await db.auth.getSession();
+ if(session){
+  const allowed=await checkAdmin();
+  if(allowed)showAdminPage();
+ }
+}
+start();
 </script>
 </body>
 </html>
