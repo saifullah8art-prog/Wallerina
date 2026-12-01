@@ -7,24 +7,13 @@
 <meta name="theme-color" content="#f8f8f9">
 <meta name="description" content="WALLERINA — Discover beautiful wallpapers and premium digital art.">
 <title>WALLERINA — Art Beyond Ordinary</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
 <style>
 *{box-sizing:border-box}
-:root{
- --bg:#f8f8f9;--card:#fff;--text:#171719;--muted:#85858e;
- --line:#ededf0;--red:#e32636;--red2:#c9192b;--soft:#fff0f1;
- --shadow:0 8px 28px rgba(20,20,25,.055);
- --navshadow:0 8px 35px rgba(0,0,0,.13);
-}
-body.dark{
- --bg:#101012;--card:#1b1b1f;--text:#f7f7f8;--muted:#a1a1aa;
- --line:#303036;--red:#ff3548;--red2:#e32636;--soft:#35191e;
- --shadow:0 8px 28px rgba(0,0,0,.2);--navshadow:0 8px 35px rgba(0,0,0,.35);
-}
+:root{--bg:#f8f8f9;--card:#fff;--text:#171719;--muted:#85858e;--line:#ededf0;--red:#e32636;--red2:#c9192b;--soft:#fff0f1;--shadow:0 8px 28px rgba(20,20,25,.055);--navshadow:0 8px 35px rgba(0,0,0,.13)}
+body.dark{--bg:#101012;--card:#1b1b1f;--text:#f7f7f8;--muted:#a1a1aa;--line:#303036;--red:#ff3548;--red2:#e32636;--soft:#35191e;--shadow:0 8px 28px rgba(0,0,0,.2);--navshadow:0 8px 35px rgba(0,0,0,.35)}
 body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;transition:background .25s,color .25s}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
@@ -77,8 +66,6 @@ nav{position:fixed;z-index:15;bottom:13px;left:50%;transform:translateX(-50%);wi
 .nav-btn.active b{background:var(--soft);color:var(--red)}
 footer{text-align:center;color:var(--muted);font-size:11px;line-height:1.9;padding:40px 10px}
 .footer-mark{color:var(--red);font-family:'Outfit',sans-serif;font-size:13px;font-weight:900;letter-spacing:2px}
-
-/* MODALS */
 .modal{position:fixed;inset:0;background:#000d;z-index:30;display:none;align-items:center;justify-content:center;padding:15px;overflow-y:auto}
 .modal.open{display:flex}
 .viewer{width:min(100%,440px);min-height:300px;max-height:94dvh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 0 10px}
@@ -124,33 +111,11 @@ footer{text-align:center;color:var(--muted);font-size:11px;line-height:1.9;paddi
 .admin-item-actions .delete{color:#e32636}
 .loading{grid-column:1/-1;text-align:center;padding:50px 15px;color:var(--muted);font-size:13px}
 .hidden{display:none!important}
-
-@media(min-width:700px){
- .intro{padding-top:65px}
- .gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:0 25px}
- .section-head{padding-left:25px;padding-right:25px}
- .wall{border-radius:23px}
- nav{width:440px}
-}
-@media(min-width:1000px){
- .gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
- .app{padding-bottom:60px}
- nav{bottom:20px}
-}
-@media(max-width:420px){
- .intro{padding-top:35px}
- .pills{justify-content:flex-start}
- .gallery{gap:11px;padding:0 12px}
- .wall{border-radius:17px}
- .short-icon{width:51px;height:51px}
- .section-head h2{font-size:20px}
- .admin-top{align-items:flex-start;flex-direction:column}
- .admin-item{gap:8px}
- .admin-item-actions button{padding:7px}
-}
+@media(min-width:700px){.intro{padding-top:65px}.gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:0 25px}.section-head{padding-left:25px;padding-right:25px}.wall{border-radius:23px}nav{width:440px}}
+@media(min-width:1000px){.gallery{grid-template-columns:repeat(4,minmax(0,1fr))}.app{padding-bottom:60px}nav{bottom:20px}}
+@media(max-width:420px){.intro{padding-top:35px}.pills{justify-content:flex-start}.gallery{gap:11px;padding:0 12px}.wall{border-radius:17px}.short-icon{width:51px;height:51px}.section-head h2{font-size:20px}.admin-top{align-items:flex-start;flex-direction:column}.admin-item{gap:8px}.admin-item-actions button{padding:7px}}
 </style>
 </head>
-
 <body>
 <div class="app">
 <header>
@@ -168,35 +133,17 @@ footer{text-align:center;color:var(--muted);font-size:11px;line-height:1.9;paddi
   <h1>Make your screen<br>feel <span>extraordinary.</span></h1>
   <p>Discover beautiful art. Find your next wallpaper.</p>
  </section>
-
- <div class="search-wrap">
-  <div class="search"><span>⌕</span><input id="search" placeholder="Search wallpapers, styles..." autocomplete="off"></div>
- </div>
-
+ <div class="search-wrap"><div class="search"><span>⌕</span><input id="search" placeholder="Search wallpapers, styles..." autocomplete="off"></div></div>
  <div class="pills" id="categories">
-  <button class="pill active" data-cat="All">All</button>
-  <button class="pill" data-cat="Anime">Anime</button>
-  <button class="pill" data-cat="Aesthetic">Aesthetic</button>
-  <button class="pill" data-cat="Dark">Dark</button>
-  <button class="pill" data-cat="Nature">Nature</button>
-  <button class="pill" data-cat="Cars">Cars</button>
-  <button class="pill" data-cat="Space">Space</button>
-  <button class="pill" data-cat="Gaming">Gaming</button>
-  <button class="pill" data-cat="Minimal">Minimal</button>
-  <button class="pill" data-cat="Architecture">Architecture</button>
+  <button class="pill active" data-cat="All">All</button><button class="pill" data-cat="Anime">Anime</button><button class="pill" data-cat="Aesthetic">Aesthetic</button><button class="pill" data-cat="Dark">Dark</button><button class="pill" data-cat="Nature">Nature</button><button class="pill" data-cat="Cars">Cars</button><button class="pill" data-cat="Space">Space</button><button class="pill" data-cat="Gaming">Gaming</button><button class="pill" data-cat="Minimal">Minimal</button><button class="pill" data-cat="Architecture">Architecture</button>
  </div>
-
  <div class="shortcuts">
   <button class="shortcut" data-sort="Latest"><span class="short-icon">✧</span>Latest</button>
   <button class="shortcut" data-sort="Popular"><span class="short-icon">♜</span>Popular</button>
   <button class="shortcut" data-sort="Trending"><span class="short-icon">↗</span>Featured</button>
   <button class="shortcut" data-sort="Desktop"><span class="short-icon">▣</span>Desktop</button>
  </div>
-
- <div class="section-head">
-  <h2 id="sectionTitle">Discover wallpapers</h2>
-  <button id="clearBtn">View all →</button>
- </div>
+ <div class="section-head"><h2 id="sectionTitle">Discover wallpapers</h2><button id="clearBtn">View all →</button></div>
  <main class="gallery" id="gallery"><div class="loading">Loading wallpapers...</div></main>
  <footer><div class="footer-mark">WALLERINA ✦</div>ART BEYOND ORDINARY<br>Made for your screen.</footer>
 </div>
@@ -204,10 +151,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;line-height:1.9;paddi
 <section id="adminPage" class="hidden">
  <div class="admin-top">
   <div><h2>Admin Dashboard</h2><p>Manage your WALLERINA collection.</p></div>
-  <div class="admin-actions">
-   <button class="small-btn primary" id="addWallpaperBtn">＋ Upload wallpaper</button>
-   <button class="small-btn" id="logoutBtn">Log out</button>
-  </div>
+  <div class="admin-actions"><button class="small-btn primary" id="addWallpaperBtn">＋ Upload wallpaper</button><button class="small-btn" id="logoutBtn">Log out</button></div>
  </div>
  <div class="stats">
   <div class="stat"><strong id="statTotal">0</strong><span>WALLPAPERS</span></div>
@@ -226,25 +170,16 @@ footer{text-align:center;color:var(--muted);font-size:11px;line-height:1.9;paddi
  <button class="nav-btn" data-page="Admin"><b>⌘</b>Admin</button>
 </nav>
 
-<!-- WALLPAPER PREVIEW -->
 <div class="modal" id="previewModal">
- <div class="viewer">
-  <button class="close" id="closePreview">×</button>
-  <img id="viewerImg" alt="Wallpaper preview">
-  <div class="viewer-actions">
-   <button class="action secondary" id="saveBtn">♡ Save</button>
-   <button class="action" id="downloadBtn">↓ Download</button>
-   <button class="action secondary" id="shareBtn">↗ Share</button>
-  </div>
+ <div class="viewer"><button class="close" id="closePreview">×</button><img id="viewerImg" alt="Wallpaper preview">
+  <div class="viewer-actions"><button class="action secondary" id="saveBtn">♡ Save</button><button class="action" id="downloadBtn">↓ Download</button><button class="action secondary" id="shareBtn">↗ Share</button></div>
  </div>
 </div>
 
-<!-- LOGIN -->
 <div class="modal" id="loginModal">
  <div class="form-modal">
   <button class="form-close" data-close="loginModal">×</button>
-  <h2>Admin login</h2>
-  <p>Sign in with the admin account you created in Supabase. Visitors do not need an account.</p>
+  <h2>Admin login</h2><p>Sign in with the admin account you created in Supabase. Visitors do not need an account.</p>
   <form id="loginForm">
    <div class="field"><label>Email address</label><input id="loginEmail" type="email" autocomplete="username" required></div>
    <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
@@ -254,21 +189,15 @@ footer{text-align:center;color:var(--muted);font-size:11px;line-height:1.9;paddi
  </div>
 </div>
 
-<!-- UPLOAD / EDIT -->
 <div class="modal" id="uploadModal">
  <div class="form-modal">
   <button class="form-close" data-close="uploadModal">×</button>
-  <h2 id="uploadHeading">Upload wallpaper</h2>
-  <p>Add a new wallpaper to your public collection.</p>
+  <h2 id="uploadHeading">Upload wallpaper</h2><p>Add a new wallpaper to your public collection.</p>
   <form id="uploadForm">
    <div class="field"><label>Wallpaper image</label><input id="wallFile" type="file" accept="image/jpeg,image/png,image/webp" required></div>
    <div class="field"><label>Title</label><input id="wallTitle" maxlength="100" placeholder="e.g. Midnight Vision" required></div>
    <div class="field"><label>Description</label><textarea id="wallDescription" maxlength="500" placeholder="Write a short description..."></textarea></div>
-   <div class="field"><label>Category</label>
-    <select id="wallCategory" required>
-     <option>Anime</option><option>Aesthetic</option><option>Dark</option><option>Nature</option><option>Cars</option><option>Space</option><option>Gaming</option><option>Minimal</option><option>Architecture</option><option>Other</option>
-    </select>
-   </div>
+   <div class="field"><label>Category</label><select id="wallCategory" required><option>Anime</option><option>Aesthetic</option><option>Dark</option><option>Nature</option><option>Cars</option><option>Space</option><option>Gaming</option><option>Minimal</option><option>Architecture</option><option>Other</option></select></div>
    <div class="field"><label>Tags (separate with commas)</label><input id="wallTags" placeholder="cinematic, dark, 4k"></div>
    <div class="field"><label>Resolution (optional)</label><input id="wallResolution" placeholder="e.g. 1440 × 3200"></div>
    <label class="checkline"><input id="wallFeatured" type="checkbox"> Mark as featured</label>
@@ -280,35 +209,28 @@ footer{text-align:center;color:var(--muted);font-size:11px;line-height:1.9;paddi
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* WALLERINA SUPABASE CONFIG */
-const SUPABASE_URL = "https://rvqlhfcocatnfffoazox.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_8zQSPFLSVd_AMeZF4AKgbA_7YP9ShFf";
+const SUPABASE_URL="https://rvqlhfcocatnfffoazox.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_8zQSPFLSVd_AMeZF4AKgbA_7YP9ShFf";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 
-/* Never put a Supabase secret/service-role key in this file. */
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-
-const demoPhotos = [
- {id:"demo-1",title:"Midnight Vision",category:"Dark",image_url:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85",downloads:0},
- {id:"demo-2",title:"Dreamscape",category:"Aesthetic",image_url:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85",downloads:0},
- {id:"demo-3",title:"Silent Mountains",category:"Nature",image_url:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85",downloads:0},
- {id:"demo-4",title:"Cosmic Dreams",category:"Space",image_url:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=85",downloads:0},
- {id:"demo-5",title:"Golden Hour",category:"Aesthetic",image_url:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85",downloads:0},
- {id:"demo-6",title:"Blue Ocean",category:"Nature",image_url:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85",downloads:0},
- {id:"demo-7",title:"Velocity",category:"Cars",image_url:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85",downloads:0},
- {id:"demo-8",title:"Forest Escape",category:"Nature",image_url:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85",downloads:0}
+const demoPhotos=[
+{id:"demo-1",title:"Midnight Vision",category:"Dark",image_url:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85",downloads:0},
+{id:"demo-2",title:"Dreamscape",category:"Aesthetic",image_url:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85",downloads:0},
+{id:"demo-3",title:"Silent Mountains",category:"Nature",image_url:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85",downloads:0},
+{id:"demo-4",title:"Cosmic Dreams",category:"Space",image_url:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=85",downloads:0},
+{id:"demo-5",title:"Golden Hour",category:"Aesthetic",image_url:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85",downloads:0},
+{id:"demo-6",title:"Blue Ocean",category:"Nature",image_url:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85",downloads:0},
+{id:"demo-7",title:"Velocity",category:"Cars",image_url:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85",downloads:0},
+{id:"demo-8",title:"Forest Escape",category:"Nature",image_url:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85",downloads:0}
 ];
 
-let wallpapers=[];
-let favorites=[];
-let category="All",page="Home",query="",sort="Latest",current=null,editingId=null;
-let isAdmin=false;
+let wallpapers=[],favorites=[],category="All",page="Home",query="",sort="Latest",current=null,editingId=null,isAdmin=false;
 const gallery=document.getElementById("gallery");
 const $=id=>document.getElementById(id);
 
 try{favorites=JSON.parse(localStorage.getItem("wallerina-favs")||"[]");if(!Array.isArray(favorites))favorites=[]}catch{favorites=[]}
 favorites=favorites.map(String);
 
-/* THEME */
 function applyTheme(dark){
  document.body.classList.toggle("dark",dark);
  $("themeBtn").textContent=dark?"☀":"☾";
@@ -318,7 +240,6 @@ function applyTheme(dark){
 applyTheme(localStorage.getItem("wallerina-dark")==="1");
 $("themeBtn").onclick=()=>applyTheme(!document.body.classList.contains("dark"));
 
-/* HELPERS */
 function showMessage(id,text,type=""){
  const el=$(id);el.textContent=text;el.className="message "+type;
 }
@@ -331,44 +252,26 @@ function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&
 function favKey(id){return String(id)}
 function wallpaperImage(w){return w.image_url||""}
 
-/* LOAD WALLPAPERS */
 async function loadWallpapers(){
  gallery.innerHTML='<div class="loading">Loading wallpapers...</div>';
  const {data,error}=await db.from("wallpapers").select("*").order("created_at",{ascending:false});
- if(error){
-  console.error(error);
-  gallery.innerHTML='<div class="empty">Could not load wallpapers from Supabase.<br>'+safeText(error.message)+'</div>';
-  wallpapers=[];
-  return;
- }
+ if(error){console.error(error);gallery.innerHTML='<div class="empty">Could not load wallpapers from Supabase.<br>'+safeText(error.message)+'</div>';wallpapers=[];return}
  wallpapers=(data&&data.length)?data:demoPhotos;
  render();
 }
 
-/* RENDER GALLERY */
 function render(){
  let list=[...wallpapers];
  if(category!=="All")list=list.filter(w=>(w.category||"Other")===category);
  if(page==="Saved")list=list.filter(w=>favorites.includes(favKey(w.id)));
- if(query){
-  const q=query.toLowerCase();
-  list=list.filter(w=>([w.title,w.category,w.description,...(w.tags||[])].join(" ")).toLowerCase().includes(q));
- }
+ if(query){const q=query.toLowerCase();list=list.filter(w=>([w.title,w.category,w.description,...(w.tags||[])].join(" ")).toLowerCase().includes(q))}
  if(sort==="Popular")list.sort((a,b)=>(b.downloads||0)-(a.downloads||0));
  if(sort==="Trending")list=list.filter(w=>w.featured===true);
  if(sort==="Desktop")list=list.filter(w=>(w.resolution||"").toLowerCase().includes("desktop")||(w.resolution||"").includes("1920")||(w.resolution||"").includes("2560"));
-
  $("sectionTitle").textContent=page==="Saved"?"Your favourites":query?"Search results":sort==="Trending"?"Featured wallpapers":sort==="Desktop"?"Desktop wallpapers":category==="All"?"Discover wallpapers":category+" wallpapers";
-
- gallery.innerHTML=list.length?list.map(w=>`
-  <article class="wall" data-id="${safeText(w.id)}">
-   <img loading="lazy" src="${safeText(wallpaperImage(w))}" alt="${safeText(w.title)}">
-   <button class="heart ${favorites.includes(favKey(w.id))?"saved":""}" data-heart="${safeText(w.id)}" aria-label="Save wallpaper">${favorites.includes(favKey(w.id))?"♥":"♡"}</button>
-   <div class="wall-label">${safeText(w.title)}<small>${safeText(w.category||"Wallpaper")}</small></div>
-  </article>`).join(""):'<div class="empty">No wallpapers found.<br>Try another category or search.</div>';
+ gallery.innerHTML=list.length?list.map(w=>`<article class="wall" data-id="${safeText(w.id)}"><img loading="lazy" src="${safeText(wallpaperImage(w))}" alt="${safeText(w.title)}"><button class="heart ${favorites.includes(favKey(w.id))?"saved":""}" data-heart="${safeText(w.id)}" aria-label="Save wallpaper">${favorites.includes(favKey(w.id))?"♥":"♡"}</button><div class="wall-label">${safeText(w.title)}<small>${safeText(w.category||"Wallpaper")}</small></div></article>`).join(""):'<div class="empty">No wallpapers found.<br>Try another category or search.</div>';
 }
 
-/* CATEGORIES */
 function setCategory(cat){
  category=cat;page="Home";
  document.querySelectorAll(".pill").forEach(b=>b.classList.toggle("active",b.dataset.cat===cat));
@@ -377,12 +280,9 @@ function setCategory(cat){
 }
 $("categories").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b)setCategory(b.dataset.cat)});
 
-/* FAVOURITES */
 function toggleFav(id){
- id=favKey(id);
- favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
- localStorage.setItem("wallerina-favs",JSON.stringify(favorites));
- render();
+ id=favKey(id);favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ localStorage.setItem("wallerina-favs",JSON.stringify(favorites));render();
  if(current&&favKey(current.id)===id)updateSave();
 }
 gallery.addEventListener("click",e=>{
@@ -392,92 +292,71 @@ gallery.addEventListener("click",e=>{
  if(wall){const w=wallpapers.find(x=>favKey(x.id)===wall.dataset.id);if(w)openViewer(w)}
 });
 
-/* PREVIEW */
-function openViewer(w){
- current=w;
- $("viewerImg").src=wallpaperImage(w);
- $("viewerImg").alt=w.title||"Wallpaper";
- updateSave();
- openModal("previewModal");
-}
-function updateSave(){
- $("saveBtn").textContent=favorites.includes(favKey(current.id))?"♥ Saved":"♡ Save";
-}
+function openViewer(w){current=w;$("viewerImg").src=wallpaperImage(w);$("viewerImg").alt=w.title||"Wallpaper";updateSave();openModal("previewModal")}
+function updateSave(){if(current)$("saveBtn").textContent=favorites.includes(favKey(current.id))?"♥ Saved":"♡ Save"}
 $("saveBtn").onclick=()=>{if(current)toggleFav(current.id)};
 $("closePreview").onclick=()=>closeModal("previewModal");
 
-/* DOWNLOAD */
 $("downloadBtn").onclick=async()=>{
  if(!current)return;
- const btn=$("downloadBtn");
- btn.disabled=true;btn.textContent="Preparing...";
+ const btn=$("downloadBtn");btn.disabled=true;btn.textContent="Preparing...";
  try{
-  const response=await fetch(wallpaperImage(current));
-  if(!response.ok)throw new Error("Download unavailable");
-  const blob=await response.blob();
-  const objectUrl=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=objectUrl;a.download=(current.title||"wallerina-wallpaper").replace(/[^a-z0-9-_]/gi,"-")+".jpg";
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(objectUrl),2000);
+  const response=await fetch(wallpaperImage(current));if(!response.ok)throw new Error("Download unavailable");
+  const blob=await response.blob();const objectUrl=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=objectUrl;a.download=(current.title||"wallerina-wallpaper").replace(/[^a-z0-9-_]/gi,"-")+".jpg";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),2000);
  }catch(e){window.open(wallpaperImage(current),"_blank","noopener")}
  btn.disabled=false;btn.textContent="↓ Download";
 };
 $("shareBtn").onclick=async()=>{
  if(!current)return;
- try{
-  if(navigator.share)await navigator.share({title:current.title,text:"Wallpaper from WALLERINA",url:wallpaperImage(current)});
-  else if(navigator.clipboard){await navigator.clipboard.writeText(wallpaperImage(current));alert("Wallpaper link copied!")}
-  else window.open(wallpaperImage(current),"_blank");
- }catch(e){}
+ try{if(navigator.share)await navigator.share({title:current.title,text:"Wallpaper from WALLERINA",url:wallpaperImage(current)});else if(navigator.clipboard){await navigator.clipboard.writeText(wallpaperImage(current));alert("Wallpaper link copied!")}else window.open(wallpaperImage(current),"_blank")}catch(e){}
 };
 
-/* SEARCH */
 $("search").addEventListener("input",e=>{query=e.target.value;render()});
-
-/* SHORTCUTS */
 document.querySelectorAll(".shortcut").forEach(b=>b.onclick=()=>{
- sort=b.dataset.sort;
- document.querySelectorAll(".shortcut").forEach(x=>x.classList.toggle("selected",x===b));
- category="All";page="Home";
- document.querySelectorAll(".pill").forEach(x=>x.classList.toggle("active",x.dataset.cat==="All"));
- render();
+ sort=b.dataset.sort;document.querySelectorAll(".shortcut").forEach(x=>x.classList.toggle("selected",x===b));
+ category="All";page="Home";document.querySelectorAll(".pill").forEach(x=>x.classList.toggle("active",x.dataset.cat==="All"));render();
 });
 
-/* NAVIGATION */
 document.querySelectorAll(".nav-btn").forEach(b=>b.onclick=()=>{
- const target=b.dataset.page;
- if(target==="Admin"){openAdminEntry();return}
- page=target;category="All";query="";sort="Latest";
- $("search").value="";
+ const target=b.dataset.page;if(target==="Admin"){openAdminEntry();return}
+ page=target;category="All";query="";sort="Latest";$("search").value="";
  document.querySelectorAll(".pill").forEach(x=>x.classList.toggle("active",x.dataset.cat==="All"));
  document.querySelectorAll(".shortcut").forEach(x=>x.classList.remove("selected"));
  document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x===b));
- if(target==="Explore")$("search").focus();
- render();
+ if(target==="Explore")$("search").focus();render();
 });
 $("topHeart").onclick=()=>{
  page="Saved";category="All";query="";$("search").value="";
- document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.page==="Saved"));
- render();
+ document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.page==="Saved"));render();
 };
 $("clearBtn").onclick=()=>{
  category="All";page="Home";query="";sort="Latest";$("search").value="";
  document.querySelectorAll(".pill").forEach(x=>x.classList.toggle("active",x.dataset.cat==="All"));
  document.querySelectorAll(".shortcut").forEach(x=>x.classList.remove("selected"));
- document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.page==="Home"));
- render();
+ document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.page==="Home"));render();
 };
 
-/* ADMIN AUTHENTICATION */
+/* ADMIN AUTHENTICATION
+   Uses the existing Supabase SQL function instead of querying the admin table directly. */
 async function checkAdmin(){
- const {data:{user}}=await db.auth.getUser();
- if(!user){isAdmin=false;return false}
- const {data,error}=await db.from("wallerina_admins").select("user_id").eq("user_id",user.id).maybeSingle();
- if(error){console.error(error);isAdmin=false;return false}
- isAdmin=!!data;
- return isAdmin;
+ try{
+  const {data:{user},error:userError}=await db.auth.getUser();
+  if(userError)throw new Error("Could not verify signed-in user: "+userError.message);
+  if(!user){isAdmin=false;return false}
+  const {data,error}=await db.rpc("is_wallerina_admin");
+  if(error)throw new Error("Admin verification function failed: "+error.message);
+  if(typeof data!=="boolean")throw new Error("Admin verification returned an unexpected result. Expected true or false.");
+  isAdmin=data===true;
+  return isAdmin;
+ }catch(error){
+  console.error("WALLERINA ADMIN CHECK:",error);
+  isAdmin=false;
+  return false;
+ }
 }
+
 function showAdminPage(){
  $("publicPage").classList.add("hidden");
  $("adminPage").classList.remove("hidden");
@@ -492,104 +371,87 @@ function showPublicPage(){
  $("topHeart").classList.remove("hidden");
 }
 async function openAdminEntry(){
- const {data:{session}}=await db.auth.getSession();
+ const {data:{session},error}=await db.auth.getSession();
+ if(error){showMessage("loginMessage","Session error: "+error.message,"error");openModal("loginModal");return}
  if(session){
   const allowed=await checkAdmin();
   if(allowed){showAdminPage();return}
   await db.auth.signOut();
-  alert("This account does not have WALLERINA admin permission.");
- }
- showMessage("loginMessage","");
+  showMessage("loginMessage","Your session is active, but admin verification failed. Please sign in again.","error");
+ }else showMessage("loginMessage","");
  openModal("loginModal");
 }
 $("adminBtn").onclick=openAdminEntry;
+
 $("loginForm").onsubmit=async e=>{
  e.preventDefault();
  const btn=$("loginSubmit");btn.disabled=true;btn.textContent="Signing in...";
  showMessage("loginMessage","Checking your account...");
- const {error}=await db.auth.signInWithPassword({
-  email:$("loginEmail").value.trim(),
-  password:$("loginPassword").value
- });
- if(error){
-  showMessage("loginMessage",error.message,"error");
- }else{
+ try{
+  const {error}=await db.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});
+  if(error)throw new Error("Login failed: "+error.message);
   const allowed=await checkAdmin();
   if(allowed){
    closeModal("loginModal");showAdminPage();
   }else{
+   const {data:{user}}=await db.auth.getUser();
+   const {data:rpcData,error:rpcError}=await db.rpc("is_wallerina_admin");
+   console.error("WALLERINA DEBUG:",{userId:user?.id,rpcData,rpcError});
    await db.auth.signOut();
-   showMessage("loginMessage","Login worked, but this account is not listed as a WALLERINA admin. Check your admin table.","error");
+   if(rpcError)throw new Error("Login succeeded, but admin verification failed: "+rpcError.message);
+   showMessage("loginMessage","Login succeeded, but Supabase says this account is not an admin. Verification result: "+String(rpcData)+".","error");
   }
+ }catch(error){
+  console.error("WALLERINA LOGIN ERROR:",error);
+  showMessage("loginMessage",error.message||"An unexpected login error occurred.","error");
  }
  btn.disabled=false;btn.textContent="Sign in securely";
 };
-$("logoutBtn").onclick=async()=>{
- await db.auth.signOut();isAdmin=false;showPublicPage();await loadWallpapers();
-};
 
-/* ADMIN DATA */
+$("logoutBtn").onclick=async()=>{await db.auth.signOut();isAdmin=false;showPublicPage();await loadWallpapers()};
+
 async function loadAdminData(){
- if(!await checkAdmin()){showPublicPage();alert("Admin permission check failed. Please sign in again.");return}
+ if(!await checkAdmin()){showPublicPage();alert("Admin verification failed. Please sign in again.");return}
  const {data,error}=await db.from("wallpapers").select("*").order("created_at",{ascending:false});
  if(error){$("adminList").innerHTML='<div class="empty">'+safeText(error.message)+'</div>';return}
  const rows=data||[];
  $("statTotal").textContent=rows.length;
  $("statFeatured").textContent=rows.filter(w=>w.featured).length;
  $("statDownloads").textContent=rows.reduce((sum,w)=>sum+Number(w.downloads||0),0);
- $("adminList").innerHTML=rows.length?rows.map(w=>`
-  <div class="admin-item">
-   <img src="${safeText(w.image_url)}" alt="">
-   <div class="admin-info"><strong>${safeText(w.title)}</strong><small>${safeText(w.category)} · ${Number(w.downloads||0)} downloads</small></div>
-   <div class="admin-item-actions">
-    <button data-edit="${safeText(w.id)}">Edit</button>
-    <button class="delete" data-delete="${safeText(w.id)}">Delete</button>
-   </div>
-  </div>`).join(""):'<div class="empty">No wallpapers uploaded yet.<br>Tap “Upload wallpaper” to add your first one.</div>';
+ $("adminList").innerHTML=rows.length?rows.map(w=>`<div class="admin-item"><img src="${safeText(w.image_url)}" alt=""><div class="admin-info"><strong>${safeText(w.title)}</strong><small>${safeText(w.category)} · ${Number(w.downloads||0)} downloads</small></div><div class="admin-item-actions"><button data-edit="${safeText(w.id)}">Edit</button><button class="delete" data-delete="${safeText(w.id)}">Delete</button></div></div>`).join(""):'<div class="empty">No wallpapers uploaded yet.<br>Tap “Upload wallpaper” to add your first one.</div>';
 }
 $("refreshAdmin").onclick=loadAdminData;
 $("adminList").addEventListener("click",async e=>{
- const edit=e.target.closest("[data-edit]");
- const del=e.target.closest("[data-delete]");
+ const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");
  if(edit){const w=wallpapers.find(x=>String(x.id)===edit.dataset.edit);await openEdit(w);return}
  if(del)await deleteWallpaper(del.dataset.delete);
 });
 
-/* UPLOAD AND EDIT */
 $("addWallpaperBtn").onclick=()=>{
  editingId=null;$("uploadForm").reset();$("wallFile").required=true;
- $("uploadHeading").textContent="Upload wallpaper";
- $("uploadSubmit").textContent="Upload wallpaper";
- showMessage("uploadMessage","");
- openModal("uploadModal");
+ $("uploadHeading").textContent="Upload wallpaper";$("uploadSubmit").textContent="Upload wallpaper";
+ showMessage("uploadMessage","");openModal("uploadModal");
 };
 async function openEdit(w){
  if(!w)return;
- editingId=w.id;
- $("uploadForm").reset();$("wallFile").required=false;
- $("wallTitle").value=w.title||"";
- $("wallDescription").value=w.description||"";
- $("wallCategory").value=w.category||"Other";
- $("wallTags").value=(w.tags||[]).join(", ");
- $("wallResolution").value=w.resolution||"";
- $("wallFeatured").checked=!!w.featured;
- $("uploadHeading").textContent="Edit wallpaper";
- $("uploadSubmit").textContent="Save changes";
- showMessage("uploadMessage","Leave the image field empty to keep the current image.");
- openModal("uploadModal");
+ editingId=w.id;$("uploadForm").reset();$("wallFile").required=false;
+ $("wallTitle").value=w.title||"";$("wallDescription").value=w.description||"";
+ $("wallCategory").value=w.category||"Other";$("wallTags").value=(w.tags||[]).join(", ");
+ $("wallResolution").value=w.resolution||"";$("wallFeatured").checked=!!w.featured;
+ $("uploadHeading").textContent="Edit wallpaper";$("uploadSubmit").textContent="Save changes";
+ showMessage("uploadMessage","Leave the image field empty to keep the current image.");openModal("uploadModal");
 }
+
 $("uploadForm").onsubmit=async e=>{
- e.preventDefault();
- const btn=$("uploadSubmit");
- btn.disabled=true;btn.textContent=editingId?"Saving...":"Uploading...";
+ e.preventDefault();const btn=$("uploadSubmit");btn.disabled=true;btn.textContent=editingId?"Saving...":"Uploading...";
  showMessage("uploadMessage","Please wait. Do not close this page.");
  try{
-  if(!await checkAdmin())throw new Error("Your admin session has expired. Please log in again.");
+  if(!await checkAdmin())throw new Error("Your admin session has expired or admin verification failed. Please log in again.");
   const file=$("wallFile").files[0];
   if(file){
    if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Please choose a JPG, PNG or WebP image.");
    if(file.size>15*1024*1024)throw new Error("Image must be smaller than 15 MB.");
-  }else if(!editingId){throw new Error("Please select a wallpaper image.")}
+  }else if(!editingId)throw new Error("Please select a wallpaper image.");
   let image_url=null;
   if(file){
    const ext=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
@@ -608,25 +470,15 @@ $("uploadForm").onsubmit=async e=>{
    featured:$("wallFeatured").checked
   };
   let result;
-  if(editingId){
-   if(image_url)record.image_url=image_url;
-   result=await db.from("wallpapers").update(record).eq("id",editingId);
-  }else{
-   record.image_url=image_url;
-   result=await db.from("wallpapers").insert(record);
-  }
+  if(editingId){if(image_url)record.image_url=image_url;result=await db.from("wallpapers").update(record).eq("id",editingId)}
+  else{record.image_url=image_url;result=await db.from("wallpapers").insert(record)}
   if(result.error)throw result.error;
-  closeModal("uploadModal");
-  $("uploadForm").reset();editingId=null;
-  await loadAdminData();await loadWallpapers();
-  showAdminPage();
-  alert("Wallpaper saved successfully!");
- }catch(err){
-  console.error(err);
-  showMessage("uploadMessage",err.message||"Something went wrong.","error");
- }
+  closeModal("uploadModal");$("uploadForm").reset();editingId=null;
+  await loadAdminData();await loadWallpapers();showAdminPage();alert("Wallpaper saved successfully!");
+ }catch(err){console.error(err);showMessage("uploadMessage",err.message||"Something went wrong.","error")}
  btn.disabled=false;btn.textContent=editingId?"Save changes":"Upload wallpaper";
 };
+
 async function deleteWallpaper(id){
  if(!confirm("Delete this wallpaper record? This cannot be undone."))return;
  const {error}=await db.from("wallpapers").delete().eq("id",id);
@@ -634,14 +486,10 @@ async function deleteWallpaper(id){
  await loadAdminData();await loadWallpapers();
 }
 
-/* INITIAL LOAD */
 async function start(){
  await loadWallpapers();
  const {data:{session}}=await db.auth.getSession();
- if(session){
-  const allowed=await checkAdmin();
-  if(allowed)showAdminPage();
- }
+ if(session&&await checkAdmin())showAdminPage();
 }
 start();
 </script>
