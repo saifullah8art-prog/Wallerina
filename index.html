@@ -3,241 +3,781 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="WALLERINA — Discover beautiful wallpapers and premium digital art for your screen.">
+<meta name="description" content="WALLERINA — Discover beautiful wallpapers and premium digital art.">
 <title>WALLERINA — Art Beyond Ordinary</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
 *{box-sizing:border-box}
-:root{--bg:#faf9fc;--card:#fff;--text:#17171d;--muted:#858590;--line:#eeeeF2;--accent:#111116}
-body.dark{--bg:#101014;--card:#1b1b21;--text:#f7f7fa;--muted:#a2a2ad;--line:#303038;--accent:#fff}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:.25s}
+:root{
+ --bg:#f8f8f9;
+ --card:#fff;
+ --text:#171719;
+ --muted:#85858e;
+ --line:#ededf0;
+ --red:#e32636;
+ --red2:#c9192b;
+ --soft:#fff0f1;
+ --shadow:0 8px 28px rgba(20,20,25,.055);
+ --navshadow:0 8px 35px rgba(0,0,0,.13);
+}
+body.dark{
+ --bg:#101012;
+ --card:#1b1b1f;
+ --text:#f7f7f8;
+ --muted:#a1a1aa;
+ --line:#303036;
+ --red:#ff3548;
+ --red2:#e32636;
+ --soft:#35191e;
+ --shadow:0 8px 28px rgba(0,0,0,.2);
+ --navshadow:0 8px 35px rgba(0,0,0,.35);
+}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:'DM Sans',sans-serif;
+ transition:background .25s,color .25s;
+}
 button,input{font:inherit}
 button{cursor:pointer}
-.app{max-width:600px;margin:auto;min-height:100vh;padding-bottom:100px}
-header{height:76px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg);z-index:5}
-.logo{font-size:26px;font-weight:900;letter-spacing:-1.5px}
-.logo span{color:#8c65e9}
+button:focus-visible,input:focus-visible{
+ outline:2px solid var(--red);
+ outline-offset:3px;
+}
+.app{
+ max-width:1180px;
+ margin:auto;
+ min-height:100vh;
+ padding-bottom:110px;
+}
+
+/* HEADER */
+header{
+ height:76px;
+ padding:0 25px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ position:sticky;
+ top:0;
+ background:var(--bg);
+ z-index:10;
+ border-bottom:1px solid var(--line);
+}
+.logo{
+ font-family:'Outfit',sans-serif;
+ font-size:27px;
+ font-weight:900;
+ letter-spacing:-1.5px;
+}
+.logo span{color:var(--red)}
 .header-actions{display:flex;gap:10px}
-.circle{border:0;width:43px;height:43px;border-radius:50%;background:var(--card);color:var(--text);font-size:20px;box-shadow:0 2px 12px #00000009}
-.intro{padding:22px 21px 15px}
-.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--muted)}
-h1{font-size:30px;line-height:1.12;letter-spacing:-1.2px;margin:10px 0 7px}
-.intro p{font-size:13px;color:var(--muted);margin:0}
-.search-wrap{padding:12px 20px}
-.search{height:49px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;padding:0 15px;gap:10px}
-.search input{border:0;outline:0;background:transparent;color:var(--text);width:100%;font-size:14px}
-.pills{display:flex;gap:9px;overflow-x:auto;padding:10px 20px 18px;scrollbar-width:none}
+.circle{
+ width:43px;
+ height:43px;
+ border:1px solid var(--line);
+ border-radius:15px;
+ background:var(--card);
+ color:var(--text);
+ font-size:19px;
+ display:grid;
+ place-items:center;
+ box-shadow:var(--shadow);
+ transition:.2s;
+}
+.circle:hover{color:var(--red);border-color:var(--red)}
+.circle:active{transform:scale(.94)}
+
+/* HERO */
+.intro{
+ padding:48px 20px 27px;
+ text-align:center;
+}
+.eyebrow{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ color:var(--red);
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:2.6px;
+}
+.eyebrow:before,.eyebrow:after{
+ content:"";
+ width:18px;
+ height:1px;
+ background:var(--red);
+}
+h1{
+ font-family:'Outfit',sans-serif;
+ font-size:clamp(35px,7vw,57px);
+ line-height:1.08;
+ letter-spacing:-2px;
+ margin:16px 0 12px;
+ font-weight:800;
+}
+h1 span{color:var(--red)}
+.intro p{
+ color:var(--muted);
+ font-size:14px;
+ margin:0;
+ line-height:1.7;
+}
+
+/* SEARCH */
+.search-wrap{
+ max-width:680px;
+ margin:auto;
+ padding:13px 20px 12px;
+}
+.search{
+ height:55px;
+ border:1px solid var(--line);
+ border-radius:17px;
+ background:var(--card);
+ display:flex;
+ align-items:center;
+ padding:0 17px;
+ gap:12px;
+ box-shadow:var(--shadow);
+ transition:.2s;
+}
+.search:focus-within{
+ border-color:var(--red);
+ box-shadow:0 0 0 3px rgba(227,38,54,.08);
+}
+.search span{
+ color:var(--red);
+ font-size:25px;
+}
+.search input{
+ border:0;
+ outline:0;
+ background:transparent;
+ color:var(--text);
+ width:100%;
+ font-size:13px;
+}
+.search input::placeholder{color:var(--muted)}
+
+/* CATEGORIES */
+.pills{
+ display:flex;
+ justify-content:center;
+ gap:9px;
+ overflow-x:auto;
+ padding:16px 20px 22px;
+ scrollbar-width:none;
+}
 .pills::-webkit-scrollbar{display:none}
-.pill{border:1px solid var(--line);background:var(--card);color:var(--text);padding:11px 19px;border-radius:30px;white-space:nowrap;font-size:13px;font-weight:650}
-.pill.active{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-.shortcuts{display:grid;grid-template-columns:repeat(4,1fr);padding:13px 13px 24px;gap:7px}
-.shortcut{border:0;background:none;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:650}
-.short-icon{height:53px;width:53px;border-radius:17px;color:white;display:grid;place-items:center;font-size:23px;box-shadow:0 5px 12px #00000015}
-.purple{background:linear-gradient(140deg,#ad7bff,#7746db)}
-.orange{background:linear-gradient(140deg,#ffc04d,#e28a18)}
-.green{background:linear-gradient(140deg,#49d2a7,#169d7b)}
-.blue{background:linear-gradient(140deg,#898bff,#5a5bdb)}
-.section-head{display:flex;align-items:center;justify-content:space-between;padding:5px 20px 14px}
-.section-head h2{font-size:18px;margin:0;letter-spacing:-.5px}
-.section-head button{border:0;background:none;color:var(--muted);font-size:12px}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:0 17px}
-.wall{position:relative;overflow:hidden;border-radius:22px;background:var(--line);aspect-ratio: .68;cursor:pointer}
-.wall img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
-.wall:active img{transform:scale(1.04)}
-.wall .heart{position:absolute;right:9px;top:9px;width:34px;height:34px;border:0;border-radius:50%;background:#ffffffdf;color:#222;font-size:17px}
-.wall .heart.saved{color:#ef4262}
-.wall .wall-label{position:absolute;bottom:0;left:0;right:0;padding:25px 11px 12px;color:white;background:linear-gradient(transparent,#0009);font-size:12px;font-weight:700}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 15px;font-size:14px}
-nav{position:fixed;z-index:8;bottom:13px;left:50%;transform:translateX(-50%);width:min(90%,390px);height:72px;border-radius:25px;background:var(--card);box-shadow:0 8px 35px #00000018;display:flex;justify-content:space-around;align-items:center;border:1px solid var(--line)}
-.nav-btn{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;min-width:62px}
-.nav-btn b{font-size:21px;font-weight:500}
-.nav-btn.active{color:var(--text)}
-.nav-btn.active b{background:var(--accent);color:var(--bg);width:43px;height:38px;border-radius:15px;display:grid;place-items:center}
-.modal{position:fixed;inset:0;background:#000e;z-index:20;display:none;align-items:center;justify-content:center;padding:15px}
+.pill{
+ border:1px solid var(--line);
+ background:var(--card);
+ color:var(--muted);
+ padding:10px 18px;
+ border-radius:30px;
+ white-space:nowrap;
+ font-size:12px;
+ font-weight:700;
+ transition:.2s;
+}
+.pill:hover{border-color:var(--red);color:var(--red)}
+.pill.active{
+ background:var(--red);
+ border-color:var(--red);
+ color:#fff;
+ box-shadow:0 5px 15px rgba(227,38,54,.2);
+}
+
+/* QUICK LINKS */
+.shortcuts{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ max-width:600px;
+ margin:auto;
+ padding:13px 15px 35px;
+ gap:9px;
+}
+.shortcut{
+ border:0;
+ background:none;
+ color:var(--text);
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:9px;
+ font-size:12px;
+ font-weight:700;
+}
+.short-icon{
+ width:57px;
+ height:57px;
+ border-radius:19px;
+ background:var(--soft);
+ border:1px solid rgba(227,38,54,.12);
+ color:var(--red);
+ display:grid;
+ place-items:center;
+ font-size:25px;
+ transition:.2s;
+}
+.shortcut:hover .short-icon,
+.shortcut.selected .short-icon{
+ background:var(--red);
+ color:white;
+ box-shadow:0 7px 18px rgba(227,38,54,.22);
+ transform:translateY(-2px);
+}
+
+/* SECTION */
+.section-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:8px 22px 18px;
+}
+.section-head h2{
+ font-family:'Outfit',sans-serif;
+ font-size:23px;
+ letter-spacing:-.6px;
+ margin:0;
+}
+.section-head button{
+ border:0;
+ background:none;
+ color:var(--red);
+ font-size:12px;
+ font-weight:800;
+}
+
+/* WALLPAPER GRID */
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;
+ padding:0 18px;
+}
+.wall{
+ position:relative;
+ overflow:hidden;
+ border-radius:21px;
+ background:var(--line);
+ aspect-ratio:.68;
+ cursor:pointer;
+ isolation:isolate;
+}
+.wall img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+ transition:transform .5s;
+}
+.wall:hover img{transform:scale(1.045)}
+.heart{
+ position:absolute;
+ top:11px;
+ right:11px;
+ width:37px;
+ height:37px;
+ border:1px solid #ffffff66;
+ border-radius:13px;
+ background:#fffffff0;
+ color:#222;
+ font-size:19px;
+ display:grid;
+ place-items:center;
+}
+.heart.saved{color:var(--red)}
+.wall-label{
+ position:absolute;
+ bottom:0;
+ left:0;
+ right:0;
+ padding:40px 13px 14px;
+ color:white;
+ background:linear-gradient(transparent,rgba(0,0,0,.72));
+ font-size:13px;
+ font-weight:750;
+}
+.empty{
+ grid-column:1/-1;
+ text-align:center;
+ color:var(--muted);
+ padding:60px 15px;
+ line-height:1.8;
+}
+
+/* BOTTOM NAV */
+nav{
+ position:fixed;
+ z-index:15;
+ bottom:13px;
+ left:50%;
+ transform:translateX(-50%);
+ width:min(91%,420px);
+ height:73px;
+ border-radius:23px;
+ background:var(--card);
+ box-shadow:var(--navshadow);
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ border:1px solid var(--line);
+}
+.nav-btn{
+ border:0;
+ background:transparent;
+ color:var(--muted);
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:4px;
+ font-size:10px;
+ font-weight:700;
+ min-width:62px;
+}
+.nav-btn b{
+ font-size:22px;
+ font-weight:500;
+ width:43px;
+ height:37px;
+ display:grid;
+ place-items:center;
+ border-radius:13px;
+ transition:.2s;
+}
+.nav-btn.active{color:var(--red)}
+.nav-btn.active b{
+ background:var(--soft);
+ color:var(--red);
+}
+
+/* PREVIEW */
+.modal{
+ position:fixed;
+ inset:0;
+ background:#000e;
+ z-index:30;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
 .modal.open{display:flex}
-.viewer{width:min(100%,420px);height:min(88dvh,760px);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.viewer img{max-width:100%;max-height:calc(100% - 80px);object-fit:contain;border-radius:17px}
-.close{position:absolute;right:0;top:0;width:42px;height:42px;border:0;border-radius:50%;background:#ffffffeb;color:#111;font-size:23px}
-.viewer-actions{display:flex;gap:12px;margin-top:15px}
-.action{border:0;border-radius:30px;padding:13px 22px;background:white;color:#111;font-weight:750}
+.viewer{
+ width:min(100%,440px);
+ height:min(88dvh,780px);
+ position:relative;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+}
+.viewer img{
+ max-width:100%;
+ max-height:calc(100% - 90px);
+ object-fit:contain;
+ border-radius:17px;
+}
+.close{
+ position:absolute;
+ right:0;
+ top:0;
+ width:43px;
+ height:43px;
+ border:0;
+ border-radius:14px;
+ background:white;
+ color:#111;
+ font-size:24px;
+}
+.viewer-actions{display:flex;gap:12px;margin-top:17px}
+.action{
+ border:0;
+ border-radius:30px;
+ padding:13px 23px;
+ background:var(--red);
+ color:white;
+ font-weight:800;
+}
+.action:hover{background:var(--red2)}
 .action.secondary{background:#333;color:white}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:32px 10px}
-.desktop{display:none}
-@media(min-width:700px){body{background:#111}.app{display:none}.desktop{display:flex;min-height:100vh;align-items:center;justify-content:center;color:white;text-align:center;padding:30px}.desktop div{max-width:340px}.desktop h1{font-size:35px}.desktop p{color:#aaa;line-height:1.7}}
+footer{
+ text-align:center;
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.9;
+ padding:40px 10px;
+}
+.footer-mark{
+ color:var(--red);
+ font-family:'Outfit',sans-serif;
+ font-size:13px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+
+/* DESKTOP */
+@media(min-width:700px){
+ .intro{padding-top:65px}
+ .gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:0 25px}
+ .section-head{padding-left:25px;padding-right:25px}
+ .wall{border-radius:23px}
+ nav{width:420px}
+}
+@media(min-width:1000px){
+ .gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .app{padding-bottom:60px}
+ nav{bottom:20px}
+}
+@media(max-width:420px){
+ .intro{padding-top:35px}
+ .pills{justify-content:flex-start}
+ .gallery{gap:11px;padding:0 12px}
+ .wall{border-radius:17px}
+ .short-icon{width:51px;height:51px}
+ .section-head h2{font-size:20px}
+}
 </style>
 </head>
 
 <body>
-<div class="desktop"><div><h1>WALLERINA</h1><p>A world beyond your screen.<br>Open WALLERINA on your mobile phone to explore our wallpaper collection.</p></div></div>
 
 <div class="app">
 <header>
-  <div class="logo">Wallerina<span>✦</span></div>
-  <div class="header-actions">
-    <button class="circle" id="themeBtn" aria-label="Toggle theme">☾</button>
-    <button class="circle" id="topHeart" aria-label="Favorites">♥</button>
-    <button class="circle" id="menuBtn" aria-label="About">⋮</button>
-  </div>
+ <div class="logo">WALLERINA<span>✦</span></div>
+ <div class="header-actions">
+  <button class="circle" id="themeBtn" aria-label="Toggle theme">☾</button>
+  <button class="circle" id="topHeart" aria-label="Favorites">♡</button>
+  <button class="circle" id="menuBtn" aria-label="About">⋮</button>
+ </div>
 </header>
 
 <section class="intro">
-  <div class="eyebrow">YOUR DAILY DOSE OF INSPIRATION</div>
-  <h1>Make your screen<br>feel extraordinary.</h1>
-  <p>Discover beautiful art. Find your next wallpaper.</p>
+ <div class="eyebrow">YOUR DAILY DOSE OF INSPIRATION</div>
+ <h1>Make your screen<br>feel <span>extraordinary.</span></h1>
+ <p>Discover beautiful art. Find your next wallpaper.</p>
 </section>
 
 <div class="search-wrap">
-  <div class="search"><span>⌕</span><input id="search" placeholder="Search wallpapers, styles..." /></div>
+ <div class="search">
+  <span>⌕</span>
+  <input id="search" placeholder="Search wallpapers, styles..." autocomplete="off">
+ </div>
 </div>
 
 <div class="pills" id="categories">
-  <button class="pill active" data-cat="All">All</button>
-  <button class="pill" data-cat="Anime">Anime</button>
-  <button class="pill" data-cat="Aesthetic">Aesthetic</button>
-  <button class="pill" data-cat="Dark">Dark</button>
-  <button class="pill" data-cat="Nature">Nature</button>
-  <button class="pill" data-cat="Cars">Cars</button>
-  <button class="pill" data-cat="Space">Space</button>
-  <button class="pill" data-cat="Gaming">Gaming</button>
+ <button class="pill active" data-cat="All">All</button>
+ <button class="pill" data-cat="Anime">Anime</button>
+ <button class="pill" data-cat="Aesthetic">Aesthetic</button>
+ <button class="pill" data-cat="Dark">Dark</button>
+ <button class="pill" data-cat="Nature">Nature</button>
+ <button class="pill" data-cat="Cars">Cars</button>
+ <button class="pill" data-cat="Space">Space</button>
+ <button class="pill" data-cat="Gaming">Gaming</button>
 </div>
 
 <div class="shortcuts">
-  <button class="shortcut" data-sort="Latest"><span class="short-icon purple">✧</span>Latest</button>
-  <button class="shortcut" data-sort="Popular"><span class="short-icon orange">♜</span>Popular</button>
-  <button class="shortcut" data-sort="Trending"><span class="short-icon green">↗</span>Trending</button>
-  <button class="shortcut" data-sort="Desktop"><span class="short-icon blue">▣</span>Desktop</button>
+ <button class="shortcut" data-sort="Latest">
+  <span class="short-icon">✧</span>Latest
+ </button>
+ <button class="shortcut" data-sort="Popular">
+  <span class="short-icon">♜</span>Popular
+ </button>
+ <button class="shortcut" data-sort="Trending">
+  <span class="short-icon">↗</span>Trending
+ </button>
+ <button class="shortcut" data-sort="Desktop">
+  <span class="short-icon">▣</span>Desktop
+ </button>
 </div>
 
 <div class="section-head">
-  <h2 id="sectionTitle">Discover wallpapers</h2>
-  <button id="clearBtn">View all →</button>
+ <h2 id="sectionTitle">Discover wallpapers</h2>
+ <button id="clearBtn">View all →</button>
 </div>
 
 <main class="gallery" id="gallery"></main>
-<footer>WALLERINA · ART BEYOND ORDINARY<br><br>Made for your screen.</footer>
+
+<footer>
+ <div class="footer-mark">WALLERINA ✦</div>
+ ART BEYOND ORDINARY<br>
+ Made for your screen.
+</footer>
 </div>
 
 <nav>
-  <button class="nav-btn active" data-page="Home"><b>⌂</b>Home</button>
-  <button class="nav-btn" data-page="Explore"><b>⌕</b>Explore</button>
-  <button class="nav-btn" data-page="Saved"><b>♡</b>Saved</button>
-  <button class="nav-btn" data-page="Profile"><b>♙</b>Profile</button>
+ <button class="nav-btn active" data-page="Home"><b>⌂</b>Home</button>
+ <button class="nav-btn" data-page="Explore"><b>⌕</b>Explore</button>
+ <button class="nav-btn" data-page="Saved"><b>♡</b>Saved</button>
+ <button class="nav-btn" data-page="Profile"><b>♙</b>Profile</button>
 </nav>
 
 <div class="modal" id="modal">
-  <div class="viewer">
-    <button class="close" id="closeModal">×</button>
-    <img id="viewerImg" alt="Wallpaper preview">
-    <div class="viewer-actions">
-      <button class="action secondary" id="saveBtn">♡ Save</button>
-      <button class="action" id="downloadBtn">↓ Download</button>
-    </div>
+ <div class="viewer">
+  <button class="close" id="closeModal">×</button>
+  <img id="viewerImg" alt="Wallpaper preview">
+  <div class="viewer-actions">
+   <button class="action secondary" id="saveBtn">♡ Save</button>
+   <button class="action" id="downloadBtn">↓ Download</button>
   </div>
+ </div>
 </div>
 
 <script>
 const photos=[
-["Midnight Vision","Dark","photo-1519608487953-e999c86e7455"],
-["Dreamscape","Aesthetic","photo-1470252649378-9c29740c9fa8"],
-["Neon City","Gaming","photo-1519608487953-e999c86e7455"],
-["Silent Mountains","Nature","photo-1464822759023-fed622ff2c3b"],
-["Cosmic Dreams","Space","photo-1462331940025-496dfbfc7564"],
-["Golden Hour","Aesthetic","photo-1470770841072-f978cf4d019e"],
-["Dark Horizon","Dark","photo-1500530855697-b586d89ba3ee"],
-["Blue Ocean","Nature","photo-1507525428034-b723cf961d3e"],
-["Anime Mood","Anime","photo-1497250681960-ef046c08a56e"],
-["Velocity","Cars","photo-1503376780353-7e6692767b70"],
-["Forest Escape","Nature","photo-1448375240586-882707db888b"],
-["Starfall","Space","photo-1419242902214-272b3f66ee7a"],
-["Minimal Form","Aesthetic","photo-1494438639946-1ebd1d20bf85"],
-["Night Lights","Dark","photo-1519608487953-e999c86e7455"]
+ ["Midnight Vision","Dark","photo-1519608487953-e999c86e7455"],
+ ["Dreamscape","Aesthetic","photo-1470252649378-9c29740c9fa8"],
+ ["Neon City","Gaming","photo-1519608487953-e999c86e7455"],
+ ["Silent Mountains","Nature","photo-1464822759023-fed622ff2c3b"],
+ ["Cosmic Dreams","Space","photo-1462331940025-496dfbfc7564"],
+ ["Golden Hour","Aesthetic","photo-1470770841072-f978cf4d019e"],
+ ["Dark Horizon","Dark","photo-1500530855697-b586d89ba3ee"],
+ ["Blue Ocean","Nature","photo-1507525428034-b723cf961d3e"],
+ ["Anime Mood","Anime","photo-1497250681960-ef046c08a56e"],
+ ["Velocity","Cars","photo-1503376780353-7e6692767b70"],
+ ["Forest Escape","Nature","photo-1448375240586-882707db888b"],
+ ["Starfall","Space","photo-1419242902214-272b3f66ee7a"],
+ ["Minimal Form","Aesthetic","photo-1494438639946-1ebd1d20bf85"],
+ ["Night Lights","Dark","photo-1519608487953-e999c86e7455"]
 ];
-const imageUrl=id=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=750&q=85`;
-let favorites=JSON.parse(localStorage.getItem("wallerina-favs")||"[]");
+
+const imageUrl=id=>
+ `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=85`;
+
+let favorites=[];
+try{
+ favorites=JSON.parse(localStorage.getItem("wallerina-favs")||"[]");
+ if(!Array.isArray(favorites))favorites=[];
+}catch{favorites=[]}
+
 let category="All",page="Home",query="",sort="Latest",current=null;
 const gallery=document.getElementById("gallery");
-function render(){
- let list=photos.filter((p,i)=>(category==="All"||p[1]===category)&&
- (page!=="Saved"||favorites.includes(i))&&
- (p[0]+" "+p[1]).toLowerCase().includes(query.toLowerCase()));
- if(sort==="Popular")list=list.slice().reverse();
- gallery.innerHTML=list.length?list.map(p=>{
- const i=photos.indexOf(p);
- return `<article class="wall" data-id="${i}"><img loading="lazy" src="${imageUrl(p[2])}" alt="${p[0]}"><button class="heart ${favorites.includes(i)?"saved":""}" data-heart="${i}">${favorites.includes(i)?"♥":"♡"}</button><div class="wall-label">${p[0]}</div></article>`;
- }).join(""):`<div class="empty">No wallpapers found.<br>Try another category or search.</div>`;
- document.getElementById("sectionTitle").textContent=page==="Saved"?"Your favourites":query?"Search results":category==="All"?"Discover wallpapers":category+" wallpapers";
+
+/* THEME */
+function applyTheme(dark){
+ document.body.classList.toggle("dark",dark);
+ document.getElementById("themeBtn").textContent=dark?"☀":"☾";
+ document.querySelector('meta[name="theme-color"]').content=dark?"#101012":"#f8f8f9";
+ localStorage.setItem("wallerina-dark",dark?"1":"0");
 }
+applyTheme(localStorage.getItem("wallerina-dark")==="1");
+
+document.getElementById("themeBtn").onclick=()=>{
+ applyTheme(!document.body.classList.contains("dark"));
+};
+
+/* RENDER */
+function render(){
+ let list=photos.map((p,i)=>({...p,id:i}));
+
+ list=list.filter(p=>
+  (category==="All"||p[1]===category)&&
+  (page!=="Saved"||favorites.includes(p.id))&&
+  (p[0]+" "+p[1]).toLowerCase().includes(query.toLowerCase())
+ );
+
+ if(sort==="Popular")list.reverse();
+
+ gallery.innerHTML=list.length?list.map(p=>`
+  <article class="wall" data-id="${p.id}">
+   <img loading="lazy" src="${imageUrl(p[2])}" alt="${p[0]}">
+   <button class="heart ${favorites.includes(p.id)?"saved":""}" data-heart="${p.id}" aria-label="Save wallpaper">
+    ${favorites.includes(p.id)?"♥":"♡"}
+   </button>
+   <div class="wall-label">${p[0]}</div>
+  </article>
+ `).join(""):`
+  <div class="empty">
+   No wallpapers found.<br>
+   Try another category or search.
+  </div>
+ `;
+
+ document.getElementById("sectionTitle").textContent=
+  page==="Saved"?"Your favourites":
+  query?"Search results":
+  category==="All"?"Discover wallpapers":
+  category+" wallpapers";
+}
+
+/* CATEGORIES */
 function setCategory(cat){
- category=cat;page="Home";
- document.querySelectorAll(".pill").forEach(b=>b.classList.toggle("active",b.dataset.cat===cat));
- document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page==="Home"));
+ category=cat;
+ page="Home";
+ document.querySelectorAll(".pill").forEach(b=>
+  b.classList.toggle("active",b.dataset.cat===cat)
+ );
+ document.querySelectorAll(".nav-btn").forEach(b=>
+  b.classList.toggle("active",b.dataset.page==="Home")
+ );
  render();
 }
 document.getElementById("categories").addEventListener("click",e=>{
- const b=e.target.closest("[data-cat]");if(b)setCategory(b.dataset.cat);
+ const b=e.target.closest("[data-cat]");
+ if(b)setCategory(b.dataset.cat);
 });
+
+/* FAVORITES */
+function toggleFav(i){
+ favorites=favorites.includes(i)?
+  favorites.filter(x=>x!==i):
+  [...favorites,i];
+
+ localStorage.setItem("wallerina-favs",JSON.stringify(favorites));
+ render();
+ if(current===i)updateSave();
+}
+
+/* GALLERY */
 gallery.addEventListener("click",e=>{
  const heart=e.target.closest("[data-heart]");
- if(heart){toggleFav(Number(heart.dataset.heart));return}
+ if(heart){
+  toggleFav(Number(heart.dataset.heart));
+  return;
+ }
  const wall=e.target.closest("[data-id]");
  if(wall)openViewer(Number(wall.dataset.id));
 });
-function toggleFav(i){
- favorites=favorites.includes(i)?favorites.filter(x=>x!==i):[...favorites,i];
- localStorage.setItem("wallerina-favs",JSON.stringify(favorites));render();
- if(current===i)updateSave();
-}
+
+/* PREVIEW */
 function openViewer(i){
- current=i;document.getElementById("viewerImg").src=imageUrl(photos[i][2]);
- updateSave();document.getElementById("modal").classList.add("open");
+ current=i;
+ document.getElementById("viewerImg").src=imageUrl(photos[i][2]);
+ updateSave();
+ document.getElementById("modal").classList.add("open");
 }
 function updateSave(){
  const yes=favorites.includes(current);
  document.getElementById("saveBtn").textContent=yes?"♥ Saved":"♡ Save";
 }
-document.getElementById("saveBtn").onclick=()=>{if(current!==null)toggleFav(current)};
-document.getElementById("closeModal").onclick=()=>document.getElementById("modal").classList.remove("open");
-document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("open")});
+document.getElementById("saveBtn").onclick=()=>{
+ if(current!==null)toggleFav(current);
+};
+function closeModal(){
+ document.getElementById("modal").classList.remove("open");
+}
+document.getElementById("closeModal").onclick=closeModal;
+document.getElementById("modal").addEventListener("click",e=>{
+ if(e.target.id==="modal")closeModal();
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeModal();
+});
+
+/* DOWNLOAD */
 document.getElementById("downloadBtn").onclick=async()=>{
  if(current===null)return;
  const url=imageUrl(photos[current][2]);
  try{
-  const r=await fetch(url);const blob=await r.blob();
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
-  a.download="wallerina-wallpaper.jpg";a.click();URL.revokeObjectURL(a.href);
- }catch{window.open(url,"_blank")}
+  const r=await fetch(url);
+  if(!r.ok)throw new Error("Download unavailable");
+  const blob=await r.blob();
+  const objectUrl=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=objectUrl;
+  a.download="wallerina-wallpaper.jpg";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(objectUrl),1500);
+ }catch{
+  window.open(url,"_blank");
+ }
 };
-document.getElementById("search").addEventListener("input",e=>{query=e.target.value;render()});
-document.querySelectorAll(".nav-btn").forEach(b=>b.onclick=()=>{
- page=b.dataset.page;category="All";query="";
- document.getElementById("search").value="";
- document.querySelectorAll(".pill").forEach(x=>x.classList.toggle("active",x.dataset.cat==="All"));
- document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x===b));
- if(page==="Explore")document.getElementById("search").focus();
- if(page==="Profile"){alert("WALLERINA\\nArt beyond ordinary.\\nYour premium wallpaper destination.");page="Home";b.classList.remove("active");document.querySelector('[data-page="Home"]').classList.add("active")}
+
+/* SEARCH */
+document.getElementById("search").addEventListener("input",e=>{
+ query=e.target.value;
  render();
 });
+
+/* NAVIGATION */
+document.querySelectorAll(".nav-btn").forEach(b=>b.onclick=()=>{
+ page=b.dataset.page;
+ category="All";
+ query="";
+ document.getElementById("search").value="";
+ document.querySelectorAll(".pill").forEach(x=>
+  x.classList.toggle("active",x.dataset.cat==="All")
+ );
+ document.querySelectorAll(".nav-btn").forEach(x=>
+  x.classList.toggle("active",x===b)
+ );
+
+ if(page==="Explore"){
+  document.getElementById("search").focus();
+ }
+ if(page==="Profile"){
+  alert("WALLERINA\nArt beyond ordinary.\nYour premium wallpaper destination.");
+  page="Home";
+  document.querySelectorAll(".nav-btn").forEach(x=>
+   x.classList.toggle("active",x.dataset.page==="Home")
+  );
+ }
+ render();
+});
+
+/* SHORTCUTS */
 document.querySelectorAll(".shortcut").forEach(b=>b.onclick=()=>{
  sort=b.dataset.sort;
- if(sort==="Desktop"){category="All";page="Home";query=""}
- document.querySelectorAll(".pill").forEach(x=>x.classList.toggle("active",x.dataset.cat==="All"));
+ document.querySelectorAll(".shortcut").forEach(x=>
+  x.classList.toggle("selected",x===b)
+ );
+ if(sort==="Desktop"){
+  category="All";
+  page="Home";
+  query="";
+  document.getElementById("search").value="";
+ }
+ document.querySelectorAll(".pill").forEach(x=>
+  x.classList.toggle("active",x.dataset.cat==="All")
+ );
  render();
 });
+
+/* SAVED PAGE */
 document.getElementById("topHeart").onclick=()=>{
- page="Saved";category="All";query="";
- document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.page==="Saved"));
+ page="Saved";
+ category="All";
+ query="";
+ document.getElementById("search").value="";
+ document.querySelectorAll(".nav-btn").forEach(x=>
+  x.classList.toggle("active",x.dataset.page==="Saved")
+ );
  render();
 };
-document.getElementById("themeBtn").onclick=()=>{
- document.body.classList.toggle("dark");
- document.getElementById("themeBtn").textContent=document.body.classList.contains("dark")?"☀":"☾";
- localStorage.setItem("wallerina-dark",document.body.classList.contains("dark")?"1":"0");
+
+/* ABOUT */
+document.getElementById("menuBtn").onclick=()=>{
+ alert("WALLERINA\nA world beyond your screen.\nVersion 2.0");
 };
-if(localStorage.getItem("wallerina-dark")==="1"){document.body.classList.add("dark");document.getElementById("themeBtn").textContent="☀"}
-document.getElementById("menuBtn").onclick=()=>alert("WALLERINA\\nA world beyond your screen.\\nVersion 1.0");
-document.getElementById("clearBtn").onclick=()=>{setCategory("All");document.getElementById("search").value="";query=""};
+
+/* VIEW ALL */
+document.getElementById("clearBtn").onclick=()=>{
+ category="All";
+ page="Home";
+ query="";
+ sort="Latest";
+ document.getElementById("search").value="";
+ document.querySelectorAll(".pill").forEach(x=>
+  x.classList.toggle("active",x.dataset.cat==="All")
+ );
+ document.querySelectorAll(".shortcut").forEach(x=>
+  x.classList.remove("selected")
+ );
+ document.querySelectorAll(".nav-btn").forEach(x=>
+  x.classList.toggle("active",x.dataset.page==="Home")
+ );
+ render();
+};
+
 render();
 </script>
 </body>
